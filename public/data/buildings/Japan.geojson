@@ -1,0 +1,53 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "Wazuka Pagoda Pavilion", "height": 0.09 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [138.15, 36.10],
+            [138.35, 36.10],
+            [138.35, 36.30],
+            [138.15, 36.30],
+            [138.15, 36.10]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Historic Tea House Compound", "height": 0.05 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [138.00, 36.35],
+            [138.12, 36.35],
+            [138.12, 36.45],
+            [138.00, 36.45],
+            [138.00, 36.35]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Zen Sanctuary Shrine", "height": 0.06 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [138.40, 35.95],
+            [138.52, 35.95],
+            [138.52, 36.05],
+            [138.40, 36.05],
+            [138.40, 35.95]
+          ]
+        ]
+      }
+    }
+  ]
+}

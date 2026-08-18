@@ -1,0 +1,37 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "Historic Salvador Pelourinho Complex", "height": 0.07 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-51.85, -14.15],
+            [-51.70, -14.15],
+            [-51.70, -14.30],
+            [-51.85, -14.30],
+            [-51.85, -14.15]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Amazonian Indigenous Lodge", "height": 0.05 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-52.05, -14.35],
+            [-51.90, -14.35],
+            [-51.90, -14.48],
+            [-52.05, -14.48],
+            [-52.05, -14.35]
+          ]
+        ]
+      }
+    }
+  ]
+}

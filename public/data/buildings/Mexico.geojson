@@ -1,0 +1,37 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "Mesoamerican Pyramid Compound", "height": 0.09 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-102.65, 23.55],
+            [-102.45, 23.55],
+            [-102.45, 23.70],
+            [-102.65, 23.70],
+            [-102.65, 23.55]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Historic Zocalo Plaza", "height": 0.04 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-102.40, 23.72],
+            [-102.28, 23.72],
+            [-102.28, 23.82],
+            [-102.40, 23.82],
+            [-102.40, 23.72]
+          ]
+        ]
+      }
+    }
+  ]
+}
