@@ -1,0 +1,113 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Chichen Itza El Castillo Pyramid",
+        "height": 30,
+        "type": "mayan_pyramid",
+        "country": "Mexico"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -88.5758,
+              20.6763
+            ],
+            [
+              -88.55980000000001,
+              20.6763
+            ],
+            [
+              -88.55980000000001,
+              20.6923
+            ],
+            [
+              -88.5758,
+              20.6923
+            ],
+            [
+              -88.5758,
+              20.6763
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Teotihuacan Pyramid of the Sun",
+        "height": 65,
+        "type": "mesoamerican_temple",
+        "country": "Mexico"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -98.8517,
+              19.6845
+            ],
+            [
+              -98.8357,
+              19.6845
+            ],
+            [
+              -98.8357,
+              19.700499999999998
+            ],
+            [
+              -98.8517,
+              19.700499999999998
+            ],
+            [
+              -98.8517,
+              19.6845
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Palenque Temple of the Inscriptions",
+        "height": 24,
+        "type": "mayan_tomb",
+        "country": "Mexico"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -92.0543,
+              17.4758
+            ],
+            [
+              -92.0383,
+              17.4758
+            ],
+            [
+              -92.0383,
+              17.491799999999998
+            ],
+            [
+              -92.0543,
+              17.491799999999998
+            ],
+            [
+              -92.0543,
+              17.4758
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Mont-Saint-Michel Abbey Spire",
+        "height": 92,
+        "type": "gothic_abbey",
+        "country": "France"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -1.5195,
+              48.628
+            ],
+            [
+              -1.5035,
+              48.628
+            ],
+            [
+              -1.5035,
+              48.644000000000005
+            ],
+            [
+              -1.5195,
+              48.644000000000005
+            ],
+            [
+              -1.5195,
+              48.628
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Pont du Gard Aqueduct Tier",
+        "height": 48,
+        "type": "roman_aqueduct",
+        "country": "France"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.527,
+              43.9396
+            ],
+            [
+              4.543,
+              43.9396
+            ],
+            [
+              4.543,
+              43.955600000000004
+            ],
+            [
+              4.527,
+              43.955600000000004
+            ],
+            [
+              4.527,
+              43.9396
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

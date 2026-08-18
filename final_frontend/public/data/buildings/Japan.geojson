@@ -1,0 +1,113 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kinkaku-ji Golden Pavilion",
+        "height": 28,
+        "type": "zen_pavilion",
+        "country": "Japan"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.72119999999998,
+              35.0314
+            ],
+            [
+              135.7372,
+              35.0314
+            ],
+            [
+              135.7372,
+              35.0474
+            ],
+            [
+              135.72119999999998,
+              35.0474
+            ],
+            [
+              135.72119999999998,
+              35.0314
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Horyu-ji Pagoda Complex",
+        "height": 32,
+        "type": "timber_pagoda",
+        "country": "Japan"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.7276,
+              34.6061
+            ],
+            [
+              135.74360000000001,
+              34.6061
+            ],
+            [
+              135.74360000000001,
+              34.6221
+            ],
+            [
+              135.7276,
+              34.6221
+            ],
+            [
+              135.7276,
+              34.6061
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Itsukushima Torii Gateway",
+        "height": 16,
+        "type": "torii_shrine",
+        "country": "Japan"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              132.31179999999998,
+              34.288
+            ],
+            [
+              132.3278,
+              34.288
+            ],
+            [
+              132.3278,
+              34.304
+            ],
+            [
+              132.31179999999998,
+              34.304
+            ],
+            [
+              132.31179999999998,
+              34.288
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+[
+  {
+    "node_id": "CAT-FOLKLORE",
+    "type": "category",
+    "name": "Folklore",
+    "phase": 2,
+    "metadata": {
+      "color": "#E76F51",
+      "icon": "book-open",
+      "description": "Oral myths, spirit legends, Dreamtime stories, and heroic fables"
+    },
+    "created_at": "2026-08-18 10:18:27",
+    "updated_at": "2026-08-18 10:18:27"
+  },
+  {
+    "node_id": "CAT-HISTORY",
+    "type": "category",
+    "name": "History",
+    "phase": 2,
+    "metadata": {
+      "color": "#457B9D",
+      "icon": "landmark",
+      "description": "Historical chronicles, temple inscriptions, and ancient dynastic accounts"
+    },
+    "created_at": "2026-08-18 10:18:27",
+    "updated_at": "2026-08-18 10:18:27"
+  },
+  {
+    "node_id": "CAT-TRADCULT",
+    "type": "category",
+    "name": "Traditional Culture",
+    "phase": 1,
+    "metadata": {
+      "color": "#F4A261",
+      "icon": "sparkles",
+      "description": "Living rituals, folk arts, harvest celebrations, and ancestral rites"
+    },
+    "created_at": "2026-08-18 10:18:27",
+    "updated_at": "2026-08-18 10:18:27"
+  },
+  {
+    "node_id": "CAT-TRADMED",
+    "type": "category",
+    "name": "Traditional Medicine",
+    "phase": 1,
+    "metadata": {
+      "color": "#2A9D8F",
+      "icon": "herb",
+      "description": "Ayurvedic, Siddha, herbal decoctions, and indigenous tribal healing"
+    },
+    "created_at": "2026-08-18 10:18:27",
+    "updated_at": "2026-08-18 10:18:27"
+  },
+  {
+    "node_id": "IN",
+    "type": "country",
+    "name": "India",
+    "phase": 1,
+    "metadata": {
+      "lat": 20.5937,
+      "lng": 78.9629,
+      "description": "Subcontinent of diverse ancient healing, oral wisdom, and cultural traditions",
+      "icon": "flag",
+      "color": "#FF9933",
+      "boundaryGeoJsonUrl": "https://raw.githubusercontent.com/geohacker/india/master/india.geojson"
+    },
+    "created_at": "2026-08-18 10:18:27",
+    "updated_at": "2026-08-18 10:18:27"
+  },
+  {
+    "node_id": "IN-KA",
+    "type": "state",
+    "name": "Karnataka",
+    "phase": 1,
+    "metadata": {
+      "lat": 15.3173,
+      "lng": 75.7139,
+      "color": "#E07A5F",
+      "icon": "mountain",
+      "description": "Western Ghats herbal traditions, Yakshagana folklore, and sandalwood heritage",
+      "boundaryGeoJsonUrl": "https://raw.githubusercontent.com/geohacker/india/master/state/karnataka.geojson"
+    },
+    "created_at": "2026-08-18 10:18:27",
+    "updated_at": "2026-08-18 10:18:27"
+  },
+  {
+    "node_id": "IN-KL",
+    "type": "state",
+    "name": "Kerala",
+    "phase": 1,
+    "metadata": {
+      "lat": 10.8505,
+      "lng": 76.2711,
+      "color": "#81B29A",
+      "icon": "palm",
+      "description": "Cradle of Ashtanga Ayurveda, Kalaripayattu, and spice trade lore",
+      "boundaryGeoJsonUrl": "https://raw.githubusercontent.com/geohacker/india/master/state/kerala.geojson"
+    },
+    "created_at": "2026-08-18 10:18:27",
+    "updated_at": "2026-08-18 10:18:27"
+  },
+  {
+    "node_id": "IN-TN",
+    "type": "state",
+    "name": "Tamil Nadu",
+    "phase": 1,
+    "metadata": {
+      "lat": 11.1271,
+      "lng": 78.6569,
+      "color": "#3D405B",
+      "icon": "temple",
+      "description": "Siddha medicine, Sangam literature, and ancient Dravidian heritage",
+      "boundaryGeoJsonUrl": "https://raw.githubusercontent.com/geohacker/india/master/state/tamil-nadu.geojson"
+    },
+    "created_at": "2026-08-18 10:18:27",
+    "updated_at": "2026-08-18 10:18:27"
+  },
+  {
+    "node_id": "ROOT",
+    "type": "root",
+    "name": "Smriti-Kosh",
+    "phase": 1,
+    "metadata": {
+      "description": "Universal archive of traditional knowledge, indigenous medicine, and folklore",
+      "icon": "archive",
+      "color": "#8B4513"
+    },
+    "created_at": "2026-08-18 10:18:27",
+    "updated_at": "2026-08-18 10:18:27"
+  }
+]

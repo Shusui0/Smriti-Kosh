@@ -1,0 +1,28 @@
+{
+  "dataset_name": "Smriti-Kosh Universal Traditional Knowledge Archive",
+  "version": "2.0.0",
+  "last_synchronized": "2026-08-18",
+  "total_heritage_records": 157,
+  "total_graph_nodes": 9,
+  "total_graph_edges": 8,
+  "total_community_contributions": 13,
+  "categories": [
+    "Cultural Rites",
+    "Folklores & Myths",
+    "Herbal Remedies",
+    "Oral Epics",
+    "Regional History",
+    "Traditional Medicine"
+  ],
+  "regions": [
+    "East Asia",
+    "Europe & Nordic",
+    "Karnataka",
+    "Latin America & Andes",
+    "Middle East & North Africa",
+    "Native America",
+    "Oceania & Australia",
+    "South Asia",
+    "West Africa"
+  ]
+}

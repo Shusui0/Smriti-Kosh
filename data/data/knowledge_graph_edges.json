@@ -1,0 +1,42 @@
+[
+  {
+    "parent_id": "IN",
+    "child_id": "IN-KA",
+    "created_at": "2026-08-18 10:18:27"
+  },
+  {
+    "parent_id": "IN",
+    "child_id": "IN-KL",
+    "created_at": "2026-08-18 10:18:27"
+  },
+  {
+    "parent_id": "IN",
+    "child_id": "IN-TN",
+    "created_at": "2026-08-18 10:18:27"
+  },
+  {
+    "parent_id": "ROOT",
+    "child_id": "CAT-FOLKLORE",
+    "created_at": "2026-08-18 10:18:27"
+  },
+  {
+    "parent_id": "ROOT",
+    "child_id": "CAT-HISTORY",
+    "created_at": "2026-08-18 10:18:27"
+  },
+  {
+    "parent_id": "ROOT",
+    "child_id": "CAT-TRADCULT",
+    "created_at": "2026-08-18 10:18:27"
+  },
+  {
+    "parent_id": "ROOT",
+    "child_id": "CAT-TRADMED",
+    "created_at": "2026-08-18 10:18:27"
+  },
+  {
+    "parent_id": "ROOT",
+    "child_id": "IN",
+    "created_at": "2026-08-18 10:18:27"
+  }
+]
