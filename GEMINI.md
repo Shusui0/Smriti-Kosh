@@ -14,5 +14,5 @@
 - [x] Memory.md (Progress History)
 
 ## Active Context & Next Action
-* **Last Completed Task**: Built & verified mobile-accessible web application with voice input, text-to-speech narration, regional/category indexing, and accessibility controls.
-* **Next Active Task**: Local dev server active at http://localhost:3000/. Ready for user feedback or Phase 2 extensions.
+* **Last Completed Task**: Launched and verified Smriti Kosh Graph & Heritage Backend on http://localhost:5000. All 22 tests passing and REST endpoints active.
+* **Next Active Task**: Backend active at http://localhost:5000/ (Health check: http://localhost:5000/api/health). Ready for frontend integration or user queries.

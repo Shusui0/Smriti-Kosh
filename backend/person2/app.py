@@ -96,5 +96,5 @@ app = create_app()
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", Config.PORT))
     host = os.environ.get("HOST", Config.HOST)
-    print(f"🌿 Smriti Kosh Graph & Heritage Backend starting on http://{host}:{port}")
+    print(f"[Smriti Kosh] Graph & Heritage Backend starting on http://{host}:{port}")
     app.run(host=host, port=port, debug=Config.DEBUG)
