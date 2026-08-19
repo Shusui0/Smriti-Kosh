@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback } from 'react'
+import React, { useState, useEffect, useCallback, useMemo } from 'react'
 import {
   X,
   Volume2,
@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import { HeritageItem } from '@/lib/api'
 import { useAccessibility } from '@/context/AccessibilityContext'
+import { translateHeritageEntry, subscribeToTranslations } from '@/utils/storyTranslations'
 
 interface EntryDetailModalProps {
   item: HeritageItem | null
@@ -28,7 +29,15 @@ export const EntryDetailModal: React.FC<EntryDetailModalProps> = ({
   onSelectRelated,
   allItems = []
 }) => {
-  const { speakText, stopSpeech, isSpeaking, bilingualScript } = useAccessibility()
+  const { speakText, stopSpeech, isSpeaking, bilingualScript, language, t } = useAccessibility()
+  const [, setTransTick] = useState(0)
+
+  // Subscribe to live background auto-translation completions
+  useEffect(() => {
+    return subscribeToTranslations(() => {
+      setTransTick((prev) => prev + 1)
+    })
+  }, [])
 
   // Always stop narration on modal close or unmount
   const handleClose = useCallback(() => {
@@ -43,14 +52,53 @@ export const EntryDetailModal: React.FC<EntryDetailModalProps> = ({
     }
   }, [stopSpeech])
 
-  if (!item) return null
+  const displayItem = useMemo(() => {
+    if (!item) return null
+    const tagList = Array.isArray(item.tags)
+      ? item.tags
+      : typeof item.tags === 'string'
+      ? (item.tags as string).split(',').map((s: string) => s.trim())
+      : []
+
+    const trans = translateHeritageEntry(
+      {
+        id: String(item.id),
+        title: item.title,
+        category: item.category as any,
+        country: item.sub_region || item.region,
+        region: item.region,
+        lat: 0,
+        lng: 0,
+        summary: item.summary,
+        detailedText: item.detailed_explanation || item.summary,
+        remedyOrProtocol: item.instructions_or_remedy,
+        culturalSignificance: item.cultural_significance,
+        custodians: item.cultural_community,
+        tags: tagList
+      },
+      language
+    )
+
+    return {
+      ...item,
+      title: trans.title,
+      summary: trans.summary,
+      detailed_explanation: trans.detailedText,
+      instructions_or_remedy: trans.remedyOrProtocol || item.instructions_or_remedy,
+      cultural_significance: trans.culturalSignificance || item.cultural_significance,
+      cultural_community: trans.custodians || item.cultural_community,
+      category: trans.category
+    }
+  }, [item, language])
+
+  if (!displayItem) return null
 
   const handleReadAloud = (e: React.MouseEvent) => {
     e.stopPropagation()
     if (isSpeaking) {
       stopSpeech()
     } else {
-      const readout = `${item.title}. ${item.summary} ${item.detailed_explanation || ''}`
+      const readout = `${displayItem.title}. ${displayItem.summary} ${displayItem.detailed_explanation || ''}`
       speakText(readout)
     }
   }
@@ -62,7 +110,11 @@ export const EntryDetailModal: React.FC<EntryDetailModalProps> = ({
 
   // Find related items by same category or region
   const related = allItems
-    .filter((i) => i.id !== item.id && (i.category === item.category || i.region === item.region))
+    .filter(
+      (i) =>
+        i.id !== displayItem.id &&
+        (i.category === displayItem.category || i.region === displayItem.region)
+    )
     .slice(0, 3)
 
   return (
@@ -79,10 +131,10 @@ export const EntryDetailModal: React.FC<EntryDetailModalProps> = ({
       >
         {/* Top Header Banner */}
         <div className="relative h-48 sm:h-64 w-full overflow-hidden bg-muted flex-shrink-0">
-          {item.image_url ? (
+          {displayItem.image_url ? (
             <img
-              src={item.image_url}
-              alt={item.accessible_alt_text || item.title}
+              src={displayItem.image_url}
+              alt={displayItem.accessible_alt_text || displayItem.title}
               className="w-full h-full object-cover"
               onError={(e) => {
                 ;(e.target as HTMLElement).style.display = 'none'
@@ -103,7 +155,11 @@ export const EntryDetailModal: React.FC<EntryDetailModalProps> = ({
               title={isSpeaking ? 'Stop speech' : 'Read story aloud'}
               aria-label="Narrate entry"
             >
-              {isSpeaking ? <Square className="w-4 h-4 fill-current" /> : <Volume2 className="w-4 h-4" />}
+              {isSpeaking ? (
+                <Square className="w-4 h-4 fill-current" />
+              ) : (
+                <Volume2 className="w-4 h-4" />
+              )}
             </button>
             <button
               onClick={handleClose}
@@ -117,18 +173,22 @@ export const EntryDetailModal: React.FC<EntryDetailModalProps> = ({
           {/* Badges in Image Banner */}
           <div className="absolute bottom-4 left-6 right-6 flex flex-wrap items-center gap-2">
             <span className="px-3 py-1 text-xs font-semibold rounded-full bg-primary text-primary-foreground shadow-sm">
-              {item.category}
+              {displayItem.category}
             </span>
             <span className="px-3 py-1 text-xs font-medium rounded-full bg-black/60 text-white border border-white/20 backdrop-blur-sm flex items-center gap-1">
-              <MapPin className="w-3 h-3 text-primary" /> {item.sub_region || item.region}
+              <MapPin className="w-3 h-3 text-primary" />{' '}
+              {displayItem.sub_region || displayItem.region}
             </span>
-            {item.preservation_status?.toLowerCase().includes('to-be') ? (
+            <span className="px-3 py-1 text-xs font-bold rounded-full bg-amber-500/90 text-black border border-amber-300 shadow-md flex items-center gap-1">
+              <Sparkles className="w-3.5 h-3.5" /> Corroborated {displayItem.submission_count || 1}×
+            </span>
+            {displayItem.preservation_status?.toLowerCase().includes('to-be') ? (
               <span className="px-3 py-1 text-xs font-bold rounded-full bg-amber-500 text-black shadow-md flex items-center gap-1">
                 <Clock className="w-3 h-3" /> To-be Verified
               </span>
             ) : (
               <span className="px-3 py-1 text-xs font-medium rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-500/30">
-                {item.preservation_status || 'Verified Living Heritage'}
+                {displayItem.preservation_status || 'Verified Living Heritage'}
               </span>
             )}
           </div>
@@ -137,11 +197,13 @@ export const EntryDetailModal: React.FC<EntryDetailModalProps> = ({
         {/* Scrollable Content Body */}
         <div className="p-6 sm:p-8 overflow-y-auto custom-scrollbar flex-1 space-y-6">
           {/* To-be verified Community Banner */}
-          {item.preservation_status?.toLowerCase().includes('to-be') && (
+          {displayItem.preservation_status?.toLowerCase().includes('to-be') && (
             <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-300 flex items-center gap-2.5">
               <Clock className="w-4 h-4 text-amber-400 flex-shrink-0" />
               <span>
-                <strong>Community Submission (To-be Verified):</strong> This record was contributed by a community knowledge bearer and is currently undergoing epigraphic & elder validation.
+                <strong>Community Submission (To-be Verified):</strong> This record was
+                contributed by a community knowledge bearer and is currently undergoing epigraphic &
+                elder validation.
               </span>
             </div>
           )}
@@ -152,118 +214,138 @@ export const EntryDetailModal: React.FC<EntryDetailModalProps> = ({
               id="entry-modal-title"
               className="text-2xl sm:text-4xl font-serif font-bold text-foreground leading-tight"
             >
-              {item.title}
+              {displayItem.title}
             </h1>
-            {bilingualScript && item.original_name && (
-              <div className="flex items-center gap-2 mt-2">
-                <span className="text-lg sm:text-xl font-serif text-primary font-medium">
-                  {item.original_name}
-                </span>
-                {item.phonetic_pronunciation && (
-                  <span className="text-xs text-muted-foreground italic font-mono bg-muted px-2 py-0.5 rounded">
-                    [{item.phonetic_pronunciation}]
-                  </span>
-                )}
+            {bilingualScript && displayItem.original_name && (
+              <div className="text-sm sm:text-base font-serif text-primary/90 mt-1">
+                {displayItem.original_name}{' '}
+                {displayItem.phonetic_pronunciation
+                  ? `• [ ${displayItem.phonetic_pronunciation} ]`
+                  : ''}
               </div>
             )}
           </div>
 
           {/* Metadata Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-xl bg-muted/40 border border-border text-xs sm:text-sm">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-xl bg-muted/40 border border-border text-xs">
             <div>
-              <span className="text-muted-foreground flex items-center gap-1">
-                <Calendar className="w-3.5 h-3.5" /> Origin Era
-              </span>
-              <p className="font-medium text-foreground mt-0.5">{item.date_of_origin || 'Ancient Era'}</p>
+              <div className="text-muted-foreground uppercase text-[10px] font-semibold flex items-center gap-1">
+                <Calendar className="w-3 h-3 text-primary" /> Origin
+              </div>
+              <div className="font-medium text-foreground mt-0.5">
+                {displayItem.date_of_origin || 'Ancestral Record'}
+              </div>
             </div>
             <div>
-              <span className="text-muted-foreground flex items-center gap-1">
-                <Users className="w-3.5 h-3.5" /> Custodians
-              </span>
-              <p className="font-medium text-foreground mt-0.5 truncate">
-                {item.cultural_community || 'Traditional Keepers'}
-              </p>
+              <div className="text-muted-foreground uppercase text-[10px] font-semibold flex items-center gap-1">
+                <Users className="w-3 h-3 text-primary" /> Custodians
+              </div>
+              <div className="font-medium text-foreground mt-0.5 truncate">
+                {displayItem.cultural_community || 'Lineage Keepers'}
+              </div>
             </div>
             <div>
-              <span className="text-muted-foreground flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5" /> District / State
-              </span>
-              <p className="font-medium text-foreground mt-0.5 truncate">
-                {item.district_and_state || item.region}
-              </p>
+              <div className="text-muted-foreground uppercase text-[10px] font-semibold flex items-center gap-1">
+                <Shield className="w-3 h-3 text-primary" /> Status
+              </div>
+              <div className="font-medium text-foreground mt-0.5">
+                {displayItem.preservation_status || 'Living Archive'}
+              </div>
             </div>
             <div>
-              <span className="text-muted-foreground flex items-center gap-1">
-                <Shield className="w-3.5 h-3.5" /> Archive Status
-              </span>
-              <p className={`mt-0.5 ${item.preservation_status?.toLowerCase().includes('to-be') ? 'font-bold text-amber-400' : 'font-medium text-emerald-400'}`}>
-                {item.preservation_status || 'Verified Living Heritage'}
-              </p>
+              <div className="text-muted-foreground uppercase text-[10px] font-semibold flex items-center gap-1">
+                <Sparkles className="w-3 h-3 text-primary" /> Corroborated
+              </div>
+              <div className="font-medium text-foreground mt-0.5">
+                {displayItem.submission_count || 1} submissions
+              </div>
             </div>
           </div>
 
           {/* Summary */}
           <div>
-            <h3 className="text-xs uppercase font-bold tracking-wider text-muted-foreground mb-1.5 flex items-center gap-1.5">
-              <BookOpen className="w-3.5 h-3.5 text-primary" /> Core Oral Lore & Summary
-            </h3>
-            <p className="text-base sm:text-lg leading-relaxed text-foreground font-light">
-              {item.summary}
+            <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
+              Archival Summary
+            </h2>
+            <p className="text-sm sm:text-base text-foreground/90 leading-relaxed bg-muted/20 p-4 rounded-xl border border-border/60">
+              {displayItem.summary}
             </p>
           </div>
 
-          {/* Detailed Explanation */}
-          {item.detailed_explanation && (
+          {/* Detailed Narrative */}
+          {displayItem.detailed_explanation && (
             <div>
-              <h3 className="text-xs uppercase font-bold tracking-wider text-muted-foreground mb-1.5">
-                Historical Context & Traditional Treatise
-              </h3>
-              <p className="text-sm sm:text-base leading-relaxed text-muted-foreground whitespace-pre-line">
-                {item.detailed_explanation}
-              </p>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
+                Detailed Exposition & Lineage
+              </h2>
+              <div className="text-sm sm:text-base text-foreground/80 leading-relaxed whitespace-pre-line bg-muted/10 p-4 rounded-xl border border-border/40 font-light">
+                {displayItem.detailed_explanation}
+              </div>
             </div>
           )}
 
-          {/* Step-by-Step Instructions / Remedy / Practice */}
-          {item.instructions_or_remedy && (
-            <div className="p-5 rounded-xl bg-primary/10 border border-primary/20 space-y-2">
-              <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-primary" /> Traditional Preparation & Ceremonial Protocol
-              </h3>
-              <p className="text-sm sm:text-base text-foreground leading-relaxed whitespace-pre-line">
-                {item.instructions_or_remedy}
+          {/* Practical Application / Preparation Protocol */}
+          {displayItem.instructions_or_remedy && (
+            <div className="p-4 rounded-xl bg-primary/10 border border-primary/20">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-primary mb-2 flex items-center gap-1.5">
+                <BookOpen className="w-4 h-4" />
+                {t('preparation_protocol', 'Preparation Protocol & Application')}
+              </h2>
+              <p className="text-sm text-foreground/90 leading-relaxed whitespace-pre-line">
+                {displayItem.instructions_or_remedy}
               </p>
             </div>
           )}
 
           {/* Cultural Significance */}
-          {item.cultural_significance && (
+          {displayItem.cultural_significance && (
             <div>
-              <h3 className="text-xs uppercase font-bold tracking-wider text-muted-foreground mb-1.5">
-                Cultural & Philosophical Significance
-              </h3>
-              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                {item.cultural_significance}
+              <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
+                {t('cultural_significance', 'Cultural Significance')}
+              </h2>
+              <p className="text-sm text-foreground/80 leading-relaxed">
+                {displayItem.cultural_significance}
               </p>
             </div>
           )}
 
-          {/* Source Citations */}
-          {item.source_citations && (
-            <div className="p-3 rounded-lg bg-muted/20 border border-border text-xs text-muted-foreground">
-              <span className="font-semibold text-foreground">Epigraphic & Lineage Citations: </span>
-              {item.source_citations}
+          {/* Living Custodians */}
+          {displayItem.cultural_community && (
+            <div>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-2">
+                {t('custodians', 'Living Custodians')}
+              </h2>
+              <p className="text-sm text-foreground/80 leading-relaxed">
+                {displayItem.cultural_community}
+              </p>
+            </div>
+          )}
+
+          {/* Scholarly Citations */}
+          {displayItem.source_citations && (
+            <div className="pt-2 border-t border-border">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1">
+                {t('scholarly_citations', 'Scholarly Citations')}
+              </h2>
+              <p className="text-xs text-muted-foreground italic">
+                {displayItem.source_citations}
+              </p>
             </div>
           )}
 
           {/* Tags */}
-          {item.tags && (
-            <div className="flex flex-wrap items-center gap-1.5 pt-2">
+          {displayItem.tags && (
+            <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-border">
               <Tag className="w-3.5 h-3.5 text-muted-foreground mr-1" />
-              {item.tags.split(',').map((tag, idx) => (
+              {(Array.isArray(displayItem.tags)
+                ? displayItem.tags
+                : typeof displayItem.tags === 'string'
+                ? (displayItem.tags as string).split(',')
+                : []
+              ).map((tag: string, i: number) => (
                 <span
-                  key={idx}
-                  className="px-2.5 py-0.5 rounded-md bg-muted text-xs text-muted-foreground font-mono"
+                  key={i}
+                  className="px-2.5 py-1 text-xs rounded-full bg-muted text-muted-foreground font-mono"
                 >
                   #{tag.trim()}
                 </span>
@@ -271,44 +353,39 @@ export const EntryDetailModal: React.FC<EntryDetailModalProps> = ({
             </div>
           )}
 
-          {/* Related Entries */}
+          {/* Related Heritage Items */}
           {related.length > 0 && (
-            <div className="pt-6 border-t border-border">
-              <h3 className="text-sm font-semibold text-foreground mb-3">
-                Related Knowledge & Traditions in {item.region}
-              </h3>
+            <div className="pt-4 border-t border-border">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
+                Related Regional Lore
+              </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {related.map((rel) => (
                   <button
                     key={rel.id}
                     type="button"
                     onClick={() => handleRelatedClick(rel)}
-                    className="p-3 rounded-xl border border-border bg-muted/30 hover:bg-muted text-left transition-all group cursor-pointer"
+                    className="p-3 rounded-xl bg-muted/40 hover:bg-muted border border-border text-left transition-all hover:scale-102 cursor-pointer flex flex-col justify-between"
                   >
-                    <div className="text-xs font-semibold text-primary">{rel.category}</div>
-                    <div className="text-sm font-medium text-foreground mt-0.5 group-hover:text-primary transition-colors line-clamp-1">
-                      {rel.title}
+                    <div>
+                      <div className="text-[10px] text-primary font-semibold uppercase">
+                        {rel.category}
+                      </div>
+                      <div className="text-xs font-serif font-bold text-foreground mt-0.5 line-clamp-1">
+                        {rel.title}
+                      </div>
+                      <div className="text-[11px] text-muted-foreground mt-1 line-clamp-2">
+                        {rel.summary}
+                      </div>
                     </div>
-                    <div className="text-xs text-muted-foreground line-clamp-2 mt-1">
-                      {rel.summary}
+                    <div className="text-[10px] text-muted-foreground font-mono mt-2">
+                      {rel.sub_region || rel.region}
                     </div>
                   </button>
                 ))}
               </div>
             </div>
           )}
-        </div>
-
-        {/* Footer */}
-        <div className="p-4 bg-muted/30 border-t border-border flex justify-between items-center text-xs text-muted-foreground">
-          <span>Record #{item.id} • Smriti Kosh Living Repository</span>
-          <button
-            type="button"
-            onClick={handleClose}
-            className="px-5 py-2 rounded-full bg-primary text-primary-foreground font-medium text-sm hover:opacity-90 transition-opacity cursor-pointer shadow-sm"
-          >
-            Close Viewer
-          </button>
         </div>
       </div>
     </div>

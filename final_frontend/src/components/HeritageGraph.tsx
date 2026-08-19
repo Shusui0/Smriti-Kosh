@@ -234,23 +234,7 @@ export const HeritageGraph: React.FC<HeritageGraphProps> = ({ country, onSelectE
       })
     })
 
-    // 4. Inter-Entry Cross Connections (Relational Knowledge Graph)
-    country.featuredEntries.forEach((entry) => {
-      if (entry.relatedEntryIds && entry.relatedEntryIds.length > 0) {
-        entry.relatedEntryIds.forEach((relId) => {
-          const targetExists = country.featuredEntries.some((e) => e.id === relId)
-          if (targetExists && entry.id < relId) {
-            eList.push({
-              id: `edge-rel-${entry.id}-${relId}`,
-              source: `entry-${entry.id}`,
-              target: `entry-${relId}`,
-              animated: false,
-              style: { stroke: '#FFD700', strokeWidth: 1.5, strokeDasharray: '3,3', opacity: 0.75 }
-            })
-          }
-        })
-      }
-    })
+
 
     return { nodes: nList, edges: eList }
   }, [country, onSelectEntry])

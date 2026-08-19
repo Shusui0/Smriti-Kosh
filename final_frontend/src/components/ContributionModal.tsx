@@ -118,6 +118,11 @@ export const ContributionModal: React.FC<ContributionModalProps> = ({
         imageUrl: formData.image_url || undefined,
         tags: formData.tags ? formData.tags.split(',').map((t) => t.trim()) : ['community-lore']
       }
+
+      if ((result as any).translations) {
+        ;(newEntry as any).translations = (result as any).translations
+      }
+
       registerNewContribution(newEntry)
 
       setSuccessMessage(result.message)

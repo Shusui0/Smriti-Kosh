@@ -7,7 +7,7 @@ from category_matcher import canonicalize_category
 
 class HeritageModel:
     @staticmethod
-    def get_all(region=None, category=None, search=None, tag=None, is_featured=None, page=1, limit=12):
+    def get_all(region=None, category=None, search=None, tag=None, is_featured=None, sort_by=None, page=1, limit=12):
         """Retrieve paginated list of heritage items with optional filters."""
         db = get_db()
         conditions = []
@@ -55,6 +55,12 @@ class HeritageModel:
         params["limit"] = limit
         params["offset"] = offset
 
+        order_by_clause = "ORDER BY is_featured DESC, submission_count DESC, id ASC"
+        if sort_by == "corroborated" or sort_by == "highest_proof":
+            order_by_clause = "ORDER BY submission_count DESC, is_featured DESC, id ASC"
+        elif sort_by == "recent":
+            order_by_clause = "ORDER BY id DESC"
+
         data_query = f"""
             SELECT id, title, original_name, region, sub_region, category,
                    summary, full_text, detailed_explanation, full_address,
@@ -63,10 +69,10 @@ class HeritageModel:
                    instructions_or_remedy, cultural_significance,
                    language_origin, tags, audio_url, audio_duration_seconds,
                    phonetic_pronunciation, accessible_alt_text, image_url,
-                   is_featured, created_at
+                   is_featured, submission_count, created_at
             FROM heritage_items
             {where_clause}
-            ORDER BY is_featured DESC, id ASC
+            {order_by_clause}
             LIMIT :limit OFFSET :offset;
         """
         rows = db.execute(data_query, params).fetchall()
@@ -74,7 +80,7 @@ class HeritageModel:
         items = [dict(row) for row in rows]
         # Format tags as lists
         for item in items:
-            item["tags_list"] = [t.strip() for t in item["tags"].split(",") if t.strip()]
+            item["tags_list"] = [t.strip() for t in (item.get("tags") or "").split(",") if t.strip()]
 
         total_pages = (total + limit - 1) // limit if limit > 0 else 1
 
@@ -99,7 +105,7 @@ class HeritageModel:
         if not row:
             return None
         item = dict(row)
-        item["tags_list"] = [t.strip() for t in item["tags"].split(",") if t.strip()]
+        item["tags_list"] = [t.strip() for t in (item.get("tags") or "").split(",") if t.strip()]
         return item
 
     @staticmethod
@@ -112,10 +118,10 @@ class HeritageModel:
                    district_and_state, geo_coordinates, date_of_origin,
                    cultural_community, preservation_status, source_citations,
                    image_url, audio_url, audio_duration_seconds,
-                   phonetic_pronunciation, accessible_alt_text, is_featured
+                   phonetic_pronunciation, accessible_alt_text, is_featured, submission_count
             FROM heritage_items
             WHERE is_featured = 1
-            ORDER BY id ASC
+            ORDER BY submission_count DESC, id ASC
             LIMIT :limit;
         """
         rows = db.execute(query, {"limit": limit}).fetchall()
@@ -133,14 +139,22 @@ class HeritageModel:
         rows = db.execute(query, {"limit": limit}).fetchall()
         items = [dict(row) for row in rows]
         for item in items:
-            item["tags_list"] = [t.strip() for t in item["tags"].split(",") if t.strip()]
+            item["tags_list"] = [t.strip() for t in (item.get("tags") or "").split(",") if t.strip()]
         return items
+
+    @staticmethod
+    def delete(item_id):
+        """Permanently delete a heritage item by ID."""
+        db = get_db()
+        cursor = db.execute("DELETE FROM heritage_items WHERE id = :id;", {"id": item_id})
+        db.commit()
+        return cursor.rowcount > 0
 
 
 class ContributionModel:
     @staticmethod
     def create(data):
-        """Create a new community contribution."""
+        """Create a new community contribution in pending status."""
         db = get_db()
         query = """
             INSERT INTO contributions (
@@ -238,6 +252,14 @@ class ContributionModel:
         })
         db.commit()
         return True
+
+    @staticmethod
+    def delete(contribution_id):
+        """Permanently delete a contribution by ID."""
+        db = get_db()
+        cursor = db.execute("DELETE FROM contributions WHERE id = :id;", {"id": contribution_id})
+        db.commit()
+        return cursor.rowcount > 0
 
 
 class TaxonomyModel:

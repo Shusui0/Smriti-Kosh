@@ -107,3 +107,72 @@ def get_detail(item_id):
         "status": "success",
         "data": item
     }), 200
+
+
+@heritage_bp.route("/translate", methods=["POST"])
+def translate_text_endpoint():
+    """
+    On-demand translation of text into target language using backend translation engine.
+    Payload: { "text": str, "target_lang": str, "source_lang": str (optional) }
+    """
+    from translation_service import translate_single_text
+    data = request.get_json(silent=True) or {}
+    text = data.get("text", "")
+    target_lang = data.get("target_lang", "en")
+    source_lang = data.get("source_lang", "auto")
+
+    if not text:
+        return jsonify({"status": "error", "message": "Text parameter is required."}), 400
+
+    translated = translate_single_text(text, target_lang=target_lang, source_lang=source_lang)
+    return jsonify({
+        "status": "success",
+        "original_text": text,
+        "translated_text": translated,
+        "target_lang": target_lang
+    }), 200
+
+
+@heritage_bp.route("/translate-story", methods=["POST"])
+def translate_story_endpoint():
+    """
+    Translates an entire submitted story or lore item into all supported languages.
+    Payload: { "title": str, "summary": str, "remedy_protocol": str, ... }
+    """
+    from translation_service import translate_story_package
+    data = request.get_json(silent=True) or {}
+    if not data:
+        return jsonify({"status": "error", "message": "Story payload is required."}), 400
+
+    translations = translate_story_package(data)
+    return jsonify({
+        "status": "success",
+        "translations": translations
+    }), 200
+
+
+@heritage_bp.route("/<int:item_id>", methods=["DELETE"])
+def delete_heritage_item(item_id):
+    """
+    Host permanently deletes a heritage item from the database.
+    Requires host authorization.
+    """
+    from routes.contribute import verify_admin_auth
+    if not verify_admin_auth(request):
+        return jsonify({
+            "status": "error",
+            "message": "Unauthorized. Host authentication is required to delete archive records."
+        }), 403
+
+    success = HeritageModel.delete(item_id)
+    if success:
+        return jsonify({
+            "status": "success",
+            "message": f"Heritage record #{item_id} was permanently deleted from the archive."
+        }), 200
+    return jsonify({
+        "status": "error",
+        "message": f"Heritage record #{item_id} was not found."
+    }), 404
+
+

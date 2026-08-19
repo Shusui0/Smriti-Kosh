@@ -3,6 +3,20 @@ import os
 from flask import g
 from config import DATABASE_PATH, BASE_DIR
 
+def migrate_db(conn):
+    """Ensure all required columns and tables exist."""
+    cursor = conn.cursor()
+    # Check if submission_count exists on heritage_items
+    try:
+        cursor.execute("SELECT submission_count FROM heritage_items LIMIT 1;")
+    except sqlite3.OperationalError:
+        try:
+            cursor.execute("ALTER TABLE heritage_items ADD COLUMN submission_count INTEGER DEFAULT 1;")
+            cursor.execute("UPDATE heritage_items SET submission_count = 1 WHERE submission_count IS NULL;")
+            conn.commit()
+        except Exception as e:
+            pass
+
 def get_db():
     """Get or create SQLite database connection for current Flask request context."""
     if 'db' not in g:
@@ -14,6 +28,7 @@ def get_db():
         # Enable WAL mode for high concurrency read/write
         g.db.execute("PRAGMA journal_mode=WAL;")
         g.db.execute("PRAGMA foreign_keys=ON;")
+        migrate_db(g.db)
     return g.db
 
 def close_db(e=None):
@@ -28,6 +43,7 @@ def get_standalone_db():
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA journal_mode=WAL;")
     conn.execute("PRAGMA foreign_keys=ON;")
+    migrate_db(conn)
     return conn
 
 def init_db(schema_path=None):
@@ -41,6 +57,7 @@ def init_db(schema_path=None):
     conn = get_standalone_db()
     try:
         conn.executescript(schema_sql)
+        migrate_db(conn)
         conn.commit()
     finally:
         conn.close()

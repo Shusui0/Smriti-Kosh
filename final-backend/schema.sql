@@ -49,6 +49,7 @@ CREATE TABLE IF NOT EXISTS heritage_items (
     preservation_status TEXT,
     source_citations TEXT,
     is_featured INTEGER DEFAULT 0,
+    submission_count INTEGER DEFAULT 1,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );

@@ -73,7 +73,7 @@ class TestBackendAPI(unittest.TestCase):
             "title": "Kashmiri Kahwa Saffron & Cardamom Brew",
             "region": "South Asia",
             "sub_region": "Kashmir Valley, India",
-            "category": "Herbal Remedies",
+            "category": "Traditional Medicine",
             "content": "Traditional green tea slow-brewed with crushed saffron strands, cinnamon bark, cardamom pods, and slivered almonds.",
             "cultural_significance": "A symbol of Kashmiri hospitality served in copper samovars during bitter winters.",
             "tags": "kashmir, kahwa, saffron, tea, hospitality",
@@ -91,8 +91,8 @@ class TestBackendAPI(unittest.TestCase):
         c_items = res_list.get_json()["data"]
         self.assertTrue(any(c["id"] == contribution_id for c in c_items))
 
-        # Test publishing contribution to archive
-        res_pub = self.client.post(f"/api/contribute/{contribution_id}/publish")
+        # Test publishing contribution to archive with host authentication
+        res_pub = self.client.post(f"/api/contribute/{contribution_id}/publish", headers={"X-Host-Key": "smriti-host-2026"})
         self.assertEqual(res_pub.status_code, 201)
         new_item_id = res_pub.get_json()["heritage_item_id"]
 

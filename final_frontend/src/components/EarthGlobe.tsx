@@ -7,9 +7,7 @@ import {
   Vector3,
   Color,
   AdditiveBlending,
-  DoubleSide,
-  MeshStandardMaterial,
-  MeshBasicMaterial
+  DoubleSide
 } from 'three'
 import gsap from 'gsap'
 import { COUNTRIES_DATA, CountryHeritageData } from '@/data'
@@ -321,7 +319,7 @@ function GlobeScene({ selectedCountry, onSelectCountry }: GlobeSceneProps) {
       </GlobeErrorBoundary>
 
       {/* Country Beacon Markers */}
-      {Object.values(COUNTRIES_DATA).map(c => (
+      {(Object.values(COUNTRIES_DATA) as CountryHeritageData[]).map((c: CountryHeritageData) => (
         <CountryBeacon
           key={c.id}
           country={c}
@@ -354,11 +352,16 @@ function GlobeScene({ selectedCountry, onSelectCountry }: GlobeSceneProps) {
 export interface EarthGlobeProps {
   selectedCountry: CountryHeritageData | null
   onSelectCountry: (country: CountryHeritageData) => void
+  className?: string
 }
 
-export const EarthGlobe: React.FC<EarthGlobeProps> = ({ selectedCountry, onSelectCountry }) => {
+export const EarthGlobe: React.FC<EarthGlobeProps> = ({
+  selectedCountry,
+  onSelectCountry,
+  className = ''
+}) => {
   return (
-    <div className="w-full h-full relative cursor-grab active:cursor-grabbing select-none">
+    <div className={`w-full h-full relative cursor-grab active:cursor-grabbing select-none ${className}`}>
       <Canvas
         camera={{ position: [0, 0.8, 5.2], fov: 45 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}

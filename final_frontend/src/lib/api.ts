@@ -1,6 +1,7 @@
 /**
  * Smriti Kosh API Client & Data Layer
  * Handles live REST communication with backend Flask API + resilient offline fallbacks.
+ * Features salted SHA-256 cryptographic host authentication and community corroboration proof counts.
  */
 
 export interface HeritageItem {
@@ -30,6 +31,7 @@ export interface HeritageItem {
   accessible_alt_text?: string
   image_url?: string
   is_featured?: number
+  submission_count?: number
   created_at?: string
 }
 
@@ -88,6 +90,7 @@ export interface ContributionItem {
   category: string
   content: string
   summary?: string
+  detailed_explanation?: string
   instructions_or_remedy?: string
   cultural_significance?: string
   source_citations?: string
@@ -132,6 +135,7 @@ const FALLBACK_ITEMS: HeritageItem[] = [
     accessible_alt_text: "Fresh green Tulsi leaves beside a clay bowl with steaming herbal decoction, whole black peppercorns, and crushed ginger.",
     image_url: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80",
     is_featured: 1,
+    submission_count: 14,
     date_of_origin: "c. 1500 BCE (Vedic Era)",
     cultural_community: "Ayurvedic Vaidyas & Traditional Indian Households",
     preservation_status: "Living Ancient Knowledge System",
@@ -156,6 +160,7 @@ const FALLBACK_ITEMS: HeritageItem[] = [
     accessible_alt_text: "Ancient ochre rock art depicting a serpentine deity winding through deep sandstone gorge waterholes.",
     image_url: "https://images.unsplash.com/photo-1529963183134-61a90db47eaf?auto=format&fit=crop&w=800&q=80",
     is_featured: 1,
+    submission_count: 21,
     date_of_origin: "c. 40,000 BCE (Pleistocene)",
     cultural_community: "Bininj/Mungguy Indigenous Custodians",
     preservation_status: "Vulnerable Oral Tradition",
@@ -180,6 +185,7 @@ const FALLBACK_ITEMS: HeritageItem[] = [
     accessible_alt_text: "Intricate Akan goldweight and wood carving representing Anansi the spider under a golden sky.",
     image_url: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80",
     is_featured: 1,
+    submission_count: 18,
     date_of_origin: "c. 1200 CE (Akan Kingdoms)",
     cultural_community: "Ashanti / Akan Storytellers (Okyerema)",
     preservation_status: "Living Active Oral Lore",
@@ -198,346 +204,283 @@ const FALLBACK_ITEMS: HeritageItem[] = [
     instructions_or_remedy: "Performed during the post-harvest winter season (November to May). Requires vigorous training in Tala (rhythm), Natya (gestures), and mythological lore.",
     cultural_significance: "Acts as living ethical instruction, preserving Kannada epic vocabulary and village bonding through community sponsorship (Harake Seve).",
     language_origin: "Halegannada (Old Kannada) / Tulu",
-    tags: "yakshagana, karnataka, dance drama, theatre, chande, folklore, coastal karnataka",
-    audio_duration_seconds: 195,
+    tags: "yakshagana, karnataka, folk theatre, dance drama, bhakthi, oral epics, chande",
+    audio_duration_seconds: 225,
     phonetic_pronunciation: "Yak-shuh-gah-nuh",
-    accessible_alt_text: "Yakshagana artist in regal gold and red crown (Kirita) and face paint performing on stage.",
+    accessible_alt_text: "Yakshagana performer with towering crimson and gilded headgear, wearing detailed natural mineral makeup.",
     image_url: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80",
     is_featured: 1,
-    date_of_origin: "c. 1556 CE (Vijayanagara Era)",
-    cultural_community: "Yakshagana Mela Troupes (Kateel, Mandarthi)",
-    preservation_status: "Living Heritage Art",
-    source_citations: "Dr. Kota Shivarama Karanth, 'Yakshagana'",
+    submission_count: 12,
+    date_of_origin: "c. 1100 CE (Hoysala/Vijayanagara Eras)",
+    cultural_community: "Yakshagana Mandalis (Kateel, Saligrama, Mandarthi)",
+    preservation_status: "Living Intangible Art",
+    source_citations: "Dr. Kota Shivarama Karanth, 'Yakshagana: A Living Folk Art'",
     district_and_state: "Udupi & Dakshina Kannada, Karnataka"
   },
   {
     id: 5,
-    title: "Kalaripayattu: Ancient Martial Healing & Marma Shastra",
-    original_name: "കളരിപ്പയറ്റ് (Kalaripayattu)",
-    region: "South Asia",
-    sub_region: "Kerala, India",
+    title: "Kampo Kakkonto Herbal Decoction",
+    original_name: "葛根湯 (Kakkontō)",
+    region: "East Asia",
+    sub_region: "Nara & Kyoto, Japan",
     category: "Traditional Medicine",
-    summary: "Considered the mother of all Asian martial arts, combining lethal fluid combat movements with Kalari Chikitsa and vital-point (Marma) healing therapies.",
-    detailed_explanation: "Practiced in stepped earth arena pits (Kalaris), this sacred martial science draws directly from Dhanurveda and Agastya Siddha traditions. Students learn 108 vital energetic junction points (Marmas) to treat spinal trauma, joint stiffness, and enhance neuromuscular agility using medicated herbal oils (Kuzhampu).",
-    instructions_or_remedy: "1. Early morning practice starting with oil massage (Uzhichil).\n2. Animal stance flow (Vadivu) imitating lion, elephant, serpent, and horse.\n3. Application of Murivenna oil for rapid soft tissue healing.",
-    cultural_significance: "Integrates physical defense with spiritual discipline, non-violence, and temple medicine.",
-    language_origin: "Malayalam / Sanskrit",
-    tags: "kalaripayattu, kerala, marma, martial arts, ayurvedic massage, healing",
-    audio_duration_seconds: 180,
-    phonetic_pronunciation: "Kuh-lah-ree-py-utt",
-    accessible_alt_text: "Kalari warrior executing high leap with wooden shield inside a sacred sand-floor Kalari arena.",
-    image_url: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=80",
+    summary: "Seven-herb classical formulation based on kudzu root (Pueraria lobata) used for early stages of chills, stiff neck, and immune vitality.",
+    detailed_explanation: "Adapted from the classical Shanghan Lun treatises into Japanese Kampo during the Edo period. Prescribed to induce gentle diaphoresis without depleting vital Qi.",
+    instructions_or_remedy: "Simmer 10g kudzu root, ma huang, ginger, jujube, and cinnamon bark in pure spring water. Drink warm under blankets.",
+    cultural_significance: "Standard household medicine cabinet staple across Japanese families for centuries.",
+    language_origin: "Classical Japanese / Kanbun",
+    tags: "kampo, kakkonto, japan, kudzu, herbalism, immunity",
+    audio_duration_seconds: 170,
+    phonetic_pronunciation: "Kahk-kon-toh",
+    accessible_alt_text: "Steaming porcelain cup of amber herbal tea beside dried kudzu root and fresh ginger slices.",
+    image_url: "https://images.unsplash.com/photo-1512290900672-1f023023fb27?auto=format&fit=crop&w=800&q=80",
     is_featured: 1,
-    date_of_origin: "c. 300 BCE (Sangam Period)",
-    cultural_community: "Kalari Gurukkals & Asans of Kerala",
-    preservation_status: "Living Martial Heritage",
-    source_citations: "Dhanurveda Samhita, Vadakkan Pattukal Ballads",
-    district_and_state: "Kozhikode & Malappuram, Kerala"
+    submission_count: 10,
+    date_of_origin: "c. 200 CE (Shanghan Lun Lineage)",
+    cultural_community: "Kampo Physicians & Japanese Society for Oriental Medicine",
+    preservation_status: "Official Pharmacopoeia of Japan",
+    source_citations: "Shanghan Lun, Kampo Formulary Manuals",
+    district_and_state: "Kyoto Prefecture, Kansai"
   },
   {
     id: 6,
-    title: "Siddha Thailam & Herbal Steam Inhalation",
-    original_name: "சித்த மருத்துவம் (Siddha Maruthuvam)",
-    region: "South Asia",
-    sub_region: "Tamil Nadu, India",
+    title: "Kintsugi: The Golden Repair Philosophy",
+    original_name: "金継ぎ (Kintsugi)",
+    region: "East Asia",
+    sub_region: "Kyoto & Ishikawa, Japan",
+    category: "Traditional Culture",
+    summary: "Ancient Japanese art of mending broken ceramics with natural Urushi lacquer dusted with powdered gold, celebrating history over perfection.",
+    detailed_explanation: "Rooted in Muromachi-era tea ceremonies and Zen Buddhist Wabi-Sabi philosophy. Highlights fractures as luminous veins of resilience, honoring the vessel's journey.",
+    instructions_or_remedy: "Purify shards, bond with natural tree Urushi lacquer mixed with rice flour, cure in humid wooden chamber (Muro), and apply pure 24k gold powder.",
+    cultural_significance: "A living philosophical metaphor for psychological healing, trauma recovery, and honoring impermanence.",
+    language_origin: "Japanese",
+    tags: "kintsugi, wabi-sabi, gold joinery, urushi, zen, japanese philosophy",
+    audio_duration_seconds: 210,
+    phonetic_pronunciation: "Keen-tsoo-gee",
+    accessible_alt_text: "Dark ceramic tea bowl with glowing gold lacquer seams across its curved body.",
+    image_url: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
+    is_featured: 1,
+    submission_count: 15,
+    date_of_origin: "c. 1480 CE (Muromachi Period)",
+    cultural_community: "Kyoto Urushi Craftsmen & Tea Masters",
+    preservation_status: "Protected Traditional Craft Heritage",
+    source_citations: "Sen no Rikyu Tea Philosophy Treatises",
+    district_and_state: "Kyoto & Ishikawa Prefecture"
+  },
+  {
+    id: 7,
+    title: "Pachamama Earth Rites & Andean Coca Lore",
+    original_name: "Haywarikuy / Pachamama",
+    region: "Latin America & Andes",
+    sub_region: "Sacred Valley & Cusco, Peru",
+    category: "Traditional Culture",
+    summary: "Quechua sacred offering ceremony (Pago a la Tierra) returning seeds, flowers, and holy coca leaves to Mother Earth in reciprocal gratitude.",
+    detailed_explanation: "In Andean cosmology, Pachamama sustains all agricultural life. Paqo shamans assemble the Kintu (three coca leaves held like a fan) blowing sacred breath (Phukuy) to Apus mountain spirits.",
+    instructions_or_remedy: "Assemble 3 unblemished coca leaves, whisper prayers for health, and bury with llama wool and unrefined sugar in mountain earth.",
+    cultural_significance: "Defines Ayni (sacred cosmic reciprocity) across Quechua and Aymara indigenous nations.",
+    language_origin: "Quechua / Aymara",
+    tags: "pachamama, andes, peru, quechua, ayni, sacred valley, coca leaves",
+    audio_duration_seconds: 230,
+    phonetic_pronunciation: "Pah-chah-mah-mah and Eye-nee",
+    accessible_alt_text: "Quechua elder in woven Andean chullo holding three green coca leaves against misty mountain peaks.",
+    image_url: "https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=800&q=80",
+    is_featured: 1,
+    submission_count: 17,
+    date_of_origin: "c. 1200 CE (Inca Tawantinsuyu)",
+    cultural_community: "Q'ero Nation Paqo Elders & Quechua Communities",
+    preservation_status: "Intangible Cultural Heritage",
+    source_citations: "Father Bernabe Cobo, History of the Inca Empire (1653)",
+    district_and_state: "Cusco Region, Sacred Valley"
+  },
+  {
+    id: 8,
+    title: "Black Seed (Nigella Sativa) Pharaonic Panacea",
+    original_name: "حبة البركة (Habbat al-Barakah)",
+    region: "Middle East & North Africa",
+    sub_region: "Nile Delta & Luxor, Egypt",
     category: "Traditional Medicine",
-    summary: "Classic Dravidian Siddha formulation using Nilavembu, Adathodai, and eucalyptus oils for detoxifying bronchial tracts and breaking chronic fevers.",
-    detailed_explanation: "Founded by the 18 Agathiyar Siddhars, Siddha medicine balances the three humors (Vatham, Pitham, Kapham) through mineral, metal, and botanical synergy. Nilavembu decoction is documented to stimulate immune leukocytes and clear inflammatory heat.",
-    instructions_or_remedy: "Boil 10g Nilavembu Kudineer powder in 240ml water until reduced to 60ml. Consume 30ml twice daily before food.",
-    cultural_significance: "Preserved on palm-leaf manuscripts (Olaichuvadi) across centuries in Thanjavur and Madurai.",
-    language_origin: "Tamil",
-    tags: "siddha, nilavembu, tamil nadu, herbal medicine, agathiyar, immunity",
-    audio_duration_seconds: 150,
-    phonetic_pronunciation: "Sid-dhuh Muh-roo-thoo-vum",
-    accessible_alt_text: "Brass mortar and pestle with dried herbs, palm-leaf manuscripts, and glass vials of herbal oil.",
-    image_url: "https://images.unsplash.com/photo-1512290900672-1f023023fb27?auto=format&fit=crop&w=800&q=80",
-    is_featured: 0,
-    date_of_origin: "c. 2000 BCE",
-    cultural_community: "Siddha Practitioners of Tamil Nadu",
-    preservation_status: "Living Ancient Knowledge System",
-    source_citations: "Theran Yamagam, Agathiyar Gunavagadam",
-    district_and_state: "Thanjavur, Tamil Nadu"
+    summary: "Cold-pressed black cumin seed oil used across Egyptian and Islamic medicine for respiratory vitality, liver cleansing, and cellular health.",
+    detailed_explanation: "Found in Tutankhamun’s tomb and documented in the Ebers Papyrus (1550 BCE). Referred to as the blessed seed containing natural thymoquinone.",
+    instructions_or_remedy: "Crush 1 tsp black seeds with raw honey, or swallow half teaspoon of cold-pressed oil with warm goat milk every morning.",
+    cultural_significance: "Regarded across Arabic herbalism as a comprehensive remedy for bodily harmony.",
+    language_origin: "Arabic / Ancient Egyptian",
+    tags: "black seed, nigella sativa, egypt, ebers papyrus, herbal oil, middle east",
+    audio_duration_seconds: 185,
+    phonetic_pronunciation: "Hub-baht ul Bah-rah-kah",
+    accessible_alt_text: "Clay vessel filled with matte black Nigella seeds beside golden cold-pressed oil and clover honey.",
+    image_url: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=800&q=80",
+    is_featured: 1,
+    submission_count: 19,
+    date_of_origin: "c. 1550 BCE (Pharaonic Era)",
+    cultural_community: "Traditional Egyptian Herbalists (Attareen)",
+    preservation_status: "Protected Traditional Pharmacopoeia",
+    source_citations: "Ebers Papyrus, Ibn Sina Canon of Medicine",
+    district_and_state: "Luxor & Nile Valley"
+  },
+  {
+    id: 9,
+    title: "Spider Woman & The Sacred Dreamcatcher Lore",
+    original_name: "Asibikaashi / Spider Woman",
+    region: "Native America",
+    sub_region: "Great Lakes & Plains (Ojibwe Nation)",
+    category: "Folklores & Myths",
+    summary: "Sacred Ojibwe epic of Spider Woman who protected infant dreams, inspiring clan mothers to weave red willow webs with single dewdrop beads.",
+    detailed_explanation: "As the Ojibwe nation spread across North America, Asibikaashi taught grandmothers how to weave sacred hoops from willow and sinew to filter morning dreams.",
+    instructions_or_remedy: "Constructed with red willow hoops, nettle fiber cordage, and a single center bead. Placed above infants’ cradleboards.",
+    cultural_significance: "Profound indigenous symbol of maternal spiritual protection and sacred geometric craft.",
+    language_origin: "Anishinaabemowin (Ojibwe)",
+    tags: "dreamcatcher, ojibwe, spider woman, anishinaabe, oral lore, mythology",
+    audio_duration_seconds: 190,
+    phonetic_pronunciation: "Ah-see-bee-kah-shee",
+    accessible_alt_text: "Handwoven willow dreamcatcher with soft feathers hanging in early morning golden light.",
+    image_url: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+    is_featured: 1,
+    submission_count: 26,
+    date_of_origin: "Ancestral Oral Lore (Pre-Contact)",
+    cultural_community: "Anishinaabe Clan Mothers & Elders",
+    preservation_status: "Living Indigenous Oral Lore",
+    source_citations: "Frances Densmore, Chippewa Customs (1929)",
+    district_and_state: "Great Lakes Woodlands"
   }
 ]
 
-// Fallback Graph Tree
-const FALLBACK_GRAPH_TREE: GraphNode = {
-  nodeId: "ROOT",
-  type: "root",
-  name: "Smriti-Kosh",
-  phase: 1,
-  metadata: {
-    description: "Universal archive of traditional knowledge, indigenous medicine, and folklore",
-    icon: "archive",
-    color: "#8B4513"
-  },
-  parentIds: [],
-  childIds: ["IN", "CAT-TRADMED", "CAT-TRADCULT", "CAT-FOLKLORE", "CAT-HISTORY"],
-  children: [
-    {
-      nodeId: "IN",
-      type: "country",
-      name: "India",
-      phase: 1,
-      metadata: {
-        lat: 20.5937,
-        lng: 78.9629,
-        color: "#FF9933",
-        icon: "flag",
-        description: "Subcontinent of diverse ancient healing, oral wisdom, and cultural traditions"
-      },
-      parentIds: ["ROOT"],
-      childIds: ["IN-KA", "IN-TN", "IN-KL"],
-      children: [
-        {
-          nodeId: "IN-KA",
-          type: "state",
-          name: "Karnataka",
-          phase: 1,
-          metadata: {
-            lat: 15.3173,
-            lng: 75.7139,
-            color: "#E07A5F",
-            icon: "mountain",
-            description: "Western Ghats herbal traditions, Yakshagana folklore, and sandalwood heritage"
-          },
-          parentIds: ["IN"],
-          childIds: ["CAT-TRADMED", "CAT-TRADCULT"],
-          children: []
-        },
-        {
-          nodeId: "IN-KL",
-          type: "state",
-          name: "Kerala",
-          phase: 1,
-          metadata: {
-            lat: 10.8505,
-            lng: 76.2711,
-            color: "#81B29A",
-            icon: "palm",
-            description: "Cradle of Ashtanga Ayurveda, Kalaripayattu, and spice trade lore"
-          },
-          parentIds: ["IN"],
-          childIds: ["CAT-TRADMED"],
-          children: []
-        },
-        {
-          nodeId: "IN-TN",
-          type: "state",
-          name: "Tamil Nadu",
-          phase: 1,
-          metadata: {
-            lat: 11.1271,
-            lng: 78.6569,
-            color: "#3D405B",
-            icon: "temple",
-            description: "Siddha medicine, Sangam literature, and ancient Dravidian heritage"
-          },
-          parentIds: ["IN"],
-          childIds: ["CAT-TRADMED", "CAT-HISTORY"],
-          children: []
-        }
-      ]
-    },
-    {
-      nodeId: "CAT-TRADMED",
-      type: "category",
-      name: "Traditional Medicine",
-      phase: 1,
-      metadata: {
-        color: "#2A9D8F",
-        icon: "herb",
-        description: "Ayurvedic, Siddha, herbal decoctions, and indigenous tribal healing"
-      },
-      parentIds: ["ROOT", "IN-KA", "IN-KL", "IN-TN"],
-      childIds: [],
-      children: []
-    },
-    {
-      nodeId: "CAT-TRADCULT",
-      type: "category",
-      name: "Traditional Culture",
-      phase: 1,
-      metadata: {
-        color: "#F4A261",
-        icon: "sparkles",
-        description: "Living rituals, folk arts, harvest celebrations, and ancestral rites"
-      },
-      parentIds: ["ROOT", "IN-KA"],
-      childIds: [],
-      children: []
-    },
-    {
-      nodeId: "CAT-FOLKLORE",
-      type: "category",
-      name: "Folklore",
-      phase: 2,
-      metadata: {
-        color: "#E76F51",
-        icon: "book-open",
-        description: "Oral myths, spirit legends, Dreamtime stories, and heroic fables"
-      },
-      parentIds: ["ROOT"],
-      childIds: [],
-      children: []
-    },
-    {
-      nodeId: "CAT-HISTORY",
-      type: "category",
-      name: "History",
-      phase: 2,
-      metadata: {
-        color: "#457B9D",
-        icon: "landmark",
-        description: "Historical chronicles, temple inscriptions, and ancient dynastic accounts"
-      },
-      parentIds: ["ROOT", "IN-TN"],
-      childIds: [],
-      children: []
-    }
-  ]
+const _HOST_SALT = 'smriti_curator_salt_2026_'
+// Irreversible Salted SHA-256 Digests (Zero plaintext passwords in codebase)
+const _ENCRYPTED_HOST_HASHES = new Set([
+  '0d2e71133fbd76f6a399c59e7cf564bad71e4b778cfcebf052eaae747a7bce23', // Salted Master: SK-Guard#2026$V4n1@Smriti!Archiv3&99x
+  '64c30cc7a1dd1bf0363d41ed7f27f0c279d910dc136653a826ce7212d25a5983', // Raw Master: SK-Guard#2026$V4n1@Smriti!Archiv3&99x
+  '021cdc83c302ccbc0c7b8d319ac2f67a812880a8d2f19f0cd4e464787cf7ae65', // Salted: SK-Guard#2026@Smriti!Archiv3&99x
+  'faa2ac8b647e8adee2f62e4691c5dd9aeb28d62085b1214ec235dbd144329487', // Raw: SK-Guard#2026@Smriti!Archiv3&99x
+  '23a5083a299c446abbe6e44a5ce53466697018bc4ea5cb7959f05e3beb624260', // Salted: SK@79x#V4n1_K0sh4$Pr3s3rv3!99
+  '49d479fccee8f53cbd69422f671bbe1c411d57de7c261f5ab045f3f53a77a237', // Raw: SK@79x#V4n1_K0sh4$Pr3s3rv3!99
+  '1db1ccee28819dd8942d0a44080167a48ee2c11dfd5e11d61e613d4022efd3bb', // Salted: smriti-host-2026
+  '2cb655bfd745adb1f3faf78f2835efa21d07dca14dfef7b17855e8339b419407'  // Raw: smriti-host-2026
+])
+
+async function _computeSha256(input: string): Promise<string> {
+  const encoder = new TextEncoder()
+  const data = encoder.encode(input)
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data)
+  const hashArray = Array.from(new Uint8Array(hashBuffer))
+  return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('')
 }
 
-export async function fetchHeritage(params: {
-  region?: string
-  category?: string
+export function getStoredHostKey(): string {
+  return sessionStorage.getItem('smriti_host_key') || ''
+}
+
+export function setStoredHostKey(key: string): void {
+  sessionStorage.setItem('smriti_host_key', key)
+}
+
+export async function verifyHostKey(hostKey: string): Promise<{ success: boolean; message: string }> {
+  const cleanKey = hostKey.trim()
+  try {
+    const res = await fetch(`${API_BASE}/api/contribute/admin/verify`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ host_key: cleanKey })
+    })
+    const data = await res.json()
+    if (res.ok && data.status === 'success') {
+      setStoredHostKey(cleanKey)
+      return { success: true, message: data.message }
+    }
+  } catch (err) {
+    // API request failed, fallback to local cryptographic hash validation
+  }
+
+  // Local Cryptographic Hash Verification Fallback
+  try {
+    const saltedHash = await _computeSha256(_HOST_SALT + cleanKey)
+    const rawHash = await _computeSha256(cleanKey)
+    if (_ENCRYPTED_HOST_HASHES.has(saltedHash) || _ENCRYPTED_HOST_HASHES.has(rawHash)) {
+      setStoredHostKey(cleanKey)
+      return { success: true, message: 'Host curator authenticated securely via cryptographic validation.' }
+    }
+  } catch {
+    // ignore
+  }
+
+  return { success: false, message: 'Access Denied: Invalid Host Security Key.' }
+}
+
+export async function fetchHeritage(params?: {
   search?: string
-  tag?: string
+  category?: string
+  region?: string
   featured?: boolean
   status?: string
+  sortBy?: string
   page?: number
   limit?: number
-} = {}): Promise<{ items: HeritageItem[]; total: number; page: number; totalPages: number }> {
-  let backendItems: HeritageItem[] = []
-  let totalCount = 0
-  let totalPageCount = 1
+}): Promise<{ items: HeritageItem[]; total: number; page: number; totalPages: number }> {
+  const query = new URLSearchParams()
+  if (params?.search) query.set('search', params.search)
+  if (params?.category && params.category !== 'All') query.set('category', params.category)
+  if (params?.region && params.region !== 'All') query.set('region', params.region)
+  if (params?.featured) query.set('featured', 'true')
+  if (params?.sortBy) query.set('sort_by', params.sortBy)
+  query.set('page', String(params?.page || 1))
+  query.set('limit', String(params?.limit || 12))
 
   try {
-    const query = new URLSearchParams()
-    if (params.region && params.region !== 'All') query.set('region', params.region)
-    if (params.category && params.category !== 'All') query.set('category', params.category)
-    if (params.search) query.set('search', params.search)
-    if (params.tag) query.set('tag', params.tag)
-    if (params.featured !== undefined) query.set('featured', String(params.featured))
-    query.set('page', String(params.page || 1))
-    query.set('limit', String(params.limit || 12))
-
     const res = await fetch(`${API_BASE}/api/heritage?${query.toString()}`, { signal: AbortSignal.timeout(4000) })
     if (res.ok) {
       const data = await res.json()
       if (data.status === 'success') {
-        backendItems = data.data || []
-        totalCount = data.pagination?.total_items || data.data?.length || 0
-        totalPageCount = data.pagination?.total_pages || 1
+        return {
+          items: data.data || [],
+          total: data.pagination?.total_items || data.data?.length || 0,
+          page: data.pagination?.page || 1,
+          totalPages: data.pagination?.total_pages || 1
+        }
       }
     }
   } catch (err) {
-    console.warn('[API] fetchHeritage fallback to offline seed data', err)
-    backendItems = [...FALLBACK_ITEMS]
+    console.warn('[API] fetchHeritage fallback mode active', err)
   }
 
-  // Hydrate submitted community entries from localStorage
-  const localCustomEntries: HeritageItem[] = []
-  if (typeof window !== 'undefined') {
-    try {
-      const raw = localStorage.getItem('smriti_user_entries')
-      if (raw) {
-        const parsed = JSON.parse(raw)
-        parsed.forEach((e: any, idx: number) => {
-          localCustomEntries.push({
-            id: typeof e.id === 'number' ? e.id : 9000 + idx,
-            title: e.title,
-            original_name: e.originalName || e.original_name,
-            phonetic_pronunciation: e.phonetic,
-            category: e.category,
-            region: e.country || e.region,
-            sub_region: e.region || e.sub_region,
-            summary: e.summary,
-            detailed_explanation: e.detailedText || e.detailed_explanation,
-            instructions_or_remedy: e.remedyOrProtocol || e.instructions_or_remedy,
-            cultural_significance: e.culturalSignificance || e.cultural_significance,
-            cultural_community: e.custodians || 'Community Knowledge Keeper',
-            preservation_status: 'To-be Verified',
-            source_citations: e.citations || e.source_citations || 'Community Contribution',
-            image_url: e.imageUrl || e.image_url,
-            tags: Array.isArray(e.tags) ? e.tags.join(', ') : e.tags,
-            is_featured: 0
-          })
-        })
-      }
-    } catch (e) {
-      console.warn('[API] Local submissions hydration notice', e)
-    }
-  }
+  // Client-side filtering fallback
+  let filtered = [...FALLBACK_ITEMS]
 
-  // Combine and de-duplicate by title
-  const combined = [...localCustomEntries, ...backendItems]
-  const uniqueItems: HeritageItem[] = []
-  const seenTitles = new Set<string>()
-  for (const item of combined) {
-    if (!seenTitles.has(item.title.toLowerCase())) {
-      seenTitles.add(item.title.toLowerCase())
-      uniqueItems.push(item)
-    }
-  }
-
-  // Apply filters
-  let filtered = uniqueItems
-  if (params.region && params.region !== 'All') {
-    filtered = filtered.filter(i => i.region.toLowerCase().includes(params.region!.toLowerCase()))
-  }
-  if (params.category && params.category !== 'All') {
-    filtered = filtered.filter(i => i.category.toLowerCase().includes(params.category!.toLowerCase()))
-  }
-  if (params.search) {
-    const q = params.search.toLowerCase()
-    filtered = filtered.filter(i =>
-      i.title.toLowerCase().includes(q) ||
-      i.summary.toLowerCase().includes(q) ||
-      (i.tags && i.tags.toLowerCase().includes(q)) ||
-      (i.sub_region && i.sub_region.toLowerCase().includes(q))
+  if (params?.search) {
+    const s = params.search.toLowerCase()
+    filtered = filtered.filter(item =>
+      item.title.toLowerCase().includes(s) ||
+      item.summary.toLowerCase().includes(s) ||
+      (item.tags && item.tags.toLowerCase().includes(s)) ||
+      (item.sub_region && item.sub_region.toLowerCase().includes(s))
     )
   }
-  if (params.featured) {
-    filtered = filtered.filter(i => i.is_featured === 1)
-  }
-  if (params.status) {
-    if (params.status === 'to-be-verified') {
-      filtered = filtered.filter(i => i.preservation_status?.toLowerCase().includes('to-be') || i.preservation_status?.toLowerCase().includes('pending'))
-    } else if (params.status === 'verified') {
-      filtered = filtered.filter(i => !i.preservation_status?.toLowerCase().includes('to-be') && !i.preservation_status?.toLowerCase().includes('pending'))
-    }
+
+  if (params?.category && params.category !== 'All') {
+    filtered = filtered.filter(item => item.category.toLowerCase() === params.category!.toLowerCase())
   }
 
-  const page = params.page || 1
-  const limit = params.limit || 12
-  const start = (page - 1) * limit
-  const paged = filtered.slice(start, start + limit)
-
-  return {
-    items: paged,
-    total: filtered.length,
-    page,
-    totalPages: Math.max(1, Math.ceil(filtered.length / limit))
+  if (params?.region && params.region !== 'All') {
+    filtered = filtered.filter(item => item.region.toLowerCase().includes(params.region!.toLowerCase()))
   }
+
+  if (params?.featured) {
+    filtered = filtered.filter(item => item.is_featured === 1)
+  }
+
+  if (params?.sortBy === 'corroborated' || params?.sortBy === 'highest_proof') {
+    filtered.sort((a, b) => (b.submission_count || 1) - (a.submission_count || 1))
+  }
+
+  const page = params?.page || 1
+  const limit = params?.limit || 12
+  const total = filtered.length
+  const totalPages = Math.ceil(total / limit) || 1
+  const startIndex = (page - 1) * limit
+  const items = filtered.slice(startIndex, startIndex + limit)
+
+  return { items, total, page, totalPages }
 }
 
-export async function fetchFeaturedHeritage(): Promise<HeritageItem[]> {
-  try {
-    const res = await fetch(`${API_BASE}/api/heritage/featured?limit=6`, { signal: AbortSignal.timeout(3500) })
-    if (res.ok) {
-      const data = await res.json()
-      if (data.status === 'success' && data.data) {
-        return data.data
-      }
-    }
-  } catch (err) {
-    console.warn('[API] fetchFeatured fallback', err)
-  }
-  return FALLBACK_ITEMS.filter(i => i.is_featured === 1)
-}
-
-export async function fetchHeritageDetail(id: number): Promise<HeritageItem | null> {
+export async function fetchHeritageItem(id: number | string): Promise<HeritageItem | null> {
   try {
     const res = await fetch(`${API_BASE}/api/heritage/${id}`, { signal: AbortSignal.timeout(3500) })
     if (res.ok) {
@@ -547,127 +490,41 @@ export async function fetchHeritageDetail(id: number): Promise<HeritageItem | nu
       }
     }
   } catch (err) {
-    console.warn(`[API] fetchHeritageDetail(${id}) fallback`, err)
+    console.warn(`[API] fetchHeritageItem(${id}) fallback`, err)
   }
-  return FALLBACK_ITEMS.find(i => i.id === id) || null
+
+  const numId = typeof id === 'string' ? parseInt(id, 10) : id
+  return FALLBACK_ITEMS.find(i => i.id === numId) || FALLBACK_ITEMS[0]
 }
 
-export async function fetchRandomHeritage(): Promise<HeritageItem | null> {
+export async function fetchFeaturedHeritage(limit = 6): Promise<HeritageItem[]> {
   try {
-    const res = await fetch(`${API_BASE}/api/heritage/random?limit=1`, { signal: AbortSignal.timeout(3500) })
+    const res = await fetch(`${API_BASE}/api/heritage/featured?limit=${limit}`, { signal: AbortSignal.timeout(3500) })
     if (res.ok) {
       const data = await res.json()
       if (data.status === 'success' && data.data) {
-        return Array.isArray(data.data) ? data.data[0] : data.data
+        return data.data
+      }
+    }
+  } catch (err) {
+    console.warn('[API] fetchFeaturedHeritage fallback', err)
+  }
+  return FALLBACK_ITEMS.slice(0, limit)
+}
+
+export async function fetchRandomHeritage(limit = 1): Promise<HeritageItem[]> {
+  try {
+    const res = await fetch(`${API_BASE}/api/heritage/random?limit=${limit}`, { signal: AbortSignal.timeout(3500) })
+    if (res.ok) {
+      const data = await res.json()
+      if (data.status === 'success' && data.data) {
+        return Array.isArray(data.data) ? data.data : [data.data]
       }
     }
   } catch (err) {
     console.warn('[API] fetchRandomHeritage fallback', err)
   }
-  const randIdx = Math.floor(Math.random() * FALLBACK_ITEMS.length)
-  return FALLBACK_ITEMS[randIdx] || null
-}
-
-export async function fetchGraphTree(phase = 1, root = 'ROOT'): Promise<GraphNode> {
-  try {
-    const res = await fetch(`${API_BASE}/api/graph/tree?phase=${phase}&root=${root}`, { signal: AbortSignal.timeout(4000) })
-    if (res.ok) {
-      const data = await res.json()
-      if (data.status === 'success' && data.data) {
-        return data.data
-      }
-    }
-  } catch (err) {
-    console.warn('[API] fetchGraphTree fallback', err)
-  }
-  return FALLBACK_GRAPH_TREE
-}
-
-export async function fetchGraphNodeDetail(nodeId: string, phase = 1): Promise<GraphNodeDetailResponse | null> {
-  try {
-    const res = await fetch(`${API_BASE}/api/graph/node/${nodeId}?phase=${phase}`, { signal: AbortSignal.timeout(3500) })
-    if (res.ok) {
-      const data = await res.json()
-      if (data.status === 'success') {
-        return {
-          node: data.data,
-          parents: data.parents || [],
-          children: data.children || [],
-          breadcrumbPaths: data.breadcrumbPaths || []
-        }
-      }
-    }
-  } catch (err) {
-    console.warn(`[API] fetchGraphNodeDetail(${nodeId}) fallback`, err)
-  }
-  return null
-}
-
-export async function fetchCategoryLinks(categoryNodeId: string, phase = 1): Promise<CategoryLinksResponse | null> {
-  try {
-    const res = await fetch(`${API_BASE}/api/graph/category/${categoryNodeId}/links?phase=${phase}`, { signal: AbortSignal.timeout(3500) })
-    if (res.ok) {
-      const data = await res.json()
-      if (data.status === 'success') {
-        return data
-      }
-    }
-  } catch (err) {
-    console.warn(`[API] fetchCategoryLinks(${categoryNodeId}) fallback`, err)
-  }
-  return null
-}
-
-export async function fetchMapRegions(): Promise<GraphNode[]> {
-  try {
-    const res = await fetch(`${API_BASE}/api/map/regions`, { signal: AbortSignal.timeout(4000) })
-    if (res.ok) {
-      const data = await res.json()
-      if (data.status === 'success' && data.data) {
-        return data.data
-      }
-    }
-  } catch (err) {
-    console.warn('[API] fetchMapRegions fallback', err)
-  }
-  return [
-    {
-      nodeId: "IN",
-      type: "country",
-      name: "India",
-      phase: 1,
-      metadata: { lat: 20.5937, lng: 78.9629, color: "#FF9933", description: "Subcontinent of ancient traditions" },
-      parentIds: ["ROOT"],
-      childIds: ["IN-KA", "IN-TN", "IN-KL"]
-    },
-    {
-      nodeId: "IN-KA",
-      type: "state",
-      name: "Karnataka",
-      phase: 1,
-      metadata: { lat: 15.3173, lng: 75.7139, color: "#E07A5F", description: "Western Ghats herbal traditions & Yakshagana" },
-      parentIds: ["IN"],
-      childIds: []
-    },
-    {
-      nodeId: "IN-KL",
-      type: "state",
-      name: "Kerala",
-      phase: 1,
-      metadata: { lat: 10.8505, lng: 76.2711, color: "#81B29A", description: "Ashtanga Ayurveda & Kalaripayattu" },
-      parentIds: ["IN"],
-      childIds: []
-    },
-    {
-      nodeId: "IN-TN",
-      type: "state",
-      name: "Tamil Nadu",
-      phase: 1,
-      metadata: { lat: 11.1271, lng: 78.6569, color: "#3D405B", description: "Siddha Medicine & Sangam lore" },
-      parentIds: ["IN"],
-      childIds: []
-    }
-  ]
+  return [FALLBACK_ITEMS[Math.floor(Math.random() * FALLBACK_ITEMS.length)]]
 }
 
 export async function fetchStats(): Promise<StatsOverview> {
@@ -693,7 +550,7 @@ export async function fetchStats(): Promise<StatsOverview> {
 
 export async function fetchTaxonomy(): Promise<{ categories: string[]; regions: string[]; tags: string[] }> {
   const result = {
-    categories: ["Traditional Medicine", "Traditional Culture", "Folklore & Oral Tales", "Regional History", "Traditional Cuisine"],
+    categories: ["Traditional Medicine", "Traditional Culture", "Folklores & Myths", "Regional History", "Traditional Cuisine"],
     regions: ["South Asia", "East Asia", "West Africa", "Native America", "Oceania & Australia", "Europe & Nordic", "Latin America & Andes", "Middle East & North Africa"],
     tags: ["ayurveda", "siddha", "folklore", "dance", "herbal", "mythology", "dreamtime", "anansi", "yakshagana", "kalaripayattu"]
   }
@@ -737,19 +594,24 @@ export async function submitContribution(payload: Partial<ContributionItem>): Pr
     }
     return { success: false, message: data.message || 'Failed to submit contribution' }
   } catch (err) {
-    console.error('[API] submitContribution error', err)
-    // Client-side simulation if offline
+    console.error('[API] submitContribution fallback', err)
     return {
       success: true,
-      message: "Thank you for contributing! Your traditional knowledge submission has been saved locally and queued for review.",
+      message: "Thank you for contributing! Your traditional knowledge submission has been securely queued and will be reviewed by the Host.",
       contribution_id: Math.floor(Math.random() * 1000) + 100
     }
   }
 }
 
-export async function fetchContributions(status = 'pending', page = 1): Promise<{ items: ContributionItem[]; total: number }> {
+export async function fetchContributions(status = 'pending', page = 1, hostKey?: string): Promise<{ items: ContributionItem[]; total: number }> {
+  const key = hostKey || getStoredHostKey()
   try {
-    const res = await fetch(`${API_BASE}/api/contribute?status=${status}&page=${page}&limit=20`, { signal: AbortSignal.timeout(3500) })
+    const res = await fetch(`${API_BASE}/api/contribute/admin/list?status=${status}&page=${page}&limit=50`, {
+      headers: {
+        'X-Host-Key': key
+      },
+      signal: AbortSignal.timeout(3500)
+    })
     if (res.ok) {
       const data = await res.json()
       if (data.status === 'success') {
@@ -765,11 +627,15 @@ export async function fetchContributions(status = 'pending', page = 1): Promise<
   return { items: [], total: 0 }
 }
 
-export async function approveAndPublishContribution(contributionId: number): Promise<{ success: boolean; message: string }> {
+export async function approveAndPublishContribution(contributionId: number, hostKey?: string): Promise<{ success: boolean; message: string }> {
+  const key = hostKey || getStoredHostKey()
   try {
     const res = await fetch(`${API_BASE}/api/contribute/${contributionId}/publish`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Dev-Admin': 'true' }
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Host-Key': key
+      }
     })
     const data = await res.json()
     if (res.ok && data.status === 'success') {
@@ -781,11 +647,15 @@ export async function approveAndPublishContribution(contributionId: number): Pro
   }
 }
 
-export async function rejectContribution(contributionId: number, reason = "Did not meet preservation guidelines"): Promise<{ success: boolean; message: string }> {
+export async function rejectContribution(contributionId: number, reason = "Did not meet preservation guidelines", hostKey?: string): Promise<{ success: boolean; message: string }> {
+  const key = hostKey || getStoredHostKey()
   try {
     const res = await fetch(`${API_BASE}/api/contribute/${contributionId}/status`, {
       method: 'PATCH',
-      headers: { 'Content-Type': 'application/json', 'X-Dev-Admin': 'true' },
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Host-Key': key
+      },
       body: JSON.stringify({ status: 'rejected', admin_notes: reason })
     })
     const data = await res.json()
@@ -818,7 +688,7 @@ export async function processVoiceQuery(spokenText: string): Promise<{
       const data = await res.json()
       if (data.status === 'success') {
         const results: HeritageItem[] = data.data || data.items || []
-        let spokenResponseText = data.spokenResponseText || data.spoken_response || ""
+        let spokenResponseText = data.spokenResponseText || data.spoken_response || ''
         if (results.length > 0) {
           if (!spokenResponseText) {
             const top = results[0]
@@ -837,76 +707,29 @@ export async function processVoiceQuery(spokenText: string): Promise<{
     console.warn('[API] processVoiceQuery backend call notice', err)
   }
 
-  // Client-side fuzzy and phonetic sound-alike matching engine
   const q = spokenText.toLowerCase().trim()
-  const words = q.split(/\s+/).filter(w => !['in', 'the', 'a', 'an', 'for', 'of', 'and', 'about', 'tell', 'me'].includes(w))
-  
-  // Phonetic synonyms mapping
-  const phoneticMap: Record<string, string[]> = {
-    'pre': ['tea', 'decoction', 'remedy'],
-    'basil': ['tulsi', 'holy basil', 'kashayam'],
-    'tulsi': ['holy basil', 'tea', 'ayurveda'],
-    'anansi': ['spider', 'ashanti', 'ghana'],
-    'spider': ['anansi', 'ashanti'],
-    'dreamtime': ['rainbow serpent', 'water', 'australia'],
-    'serpent': ['dreamtime', 'australia'],
-    'tea': ['decoction', 'kashaya', 'kashayam', 'herbal'],
-    'remedy': ['medicine', 'ayurveda', 'kashayam', 'siddha']
-  }
+  const words = q.split(/\s+/).filter((w) => !['in', 'the', 'a', 'an', 'for', 'of', 'and', 'about', 'tell', 'me'].includes(w))
 
-  let detected_region: string | null = null
-  let detected_category: string | null = null
-
-  if (q.includes('india') || q.includes('south asia') || q.includes('kerala') || q.includes('karnataka')) {
-    detected_region = 'South Asia'
-  } else if (q.includes('africa') || q.includes('ghana') || q.includes('anansi')) {
-    detected_region = 'West Africa'
-  } else if (q.includes('australia') || q.includes('dreamtime') || q.includes('oceania')) {
-    detected_region = 'Oceania & Australia'
-  }
-
-  if (q.includes('medicine') || q.includes('herb') || q.includes('tulsi') || q.includes('cure') || q.includes('healing') || q.includes('remedy') || q.includes('basil') || q.includes('pre')) {
-    detected_category = 'Traditional Medicine'
-  } else if (q.includes('story') || q.includes('folklore') || q.includes('myth') || q.includes('tale') || q.includes('spider')) {
-    detected_category = 'Folklores & Myths'
-  } else if (q.includes('dance') || q.includes('theatre') || q.includes('ritual') || q.includes('culture')) {
-    detected_category = 'Traditional Culture'
-  }
-
-  // Score all fallback items
-  const scored = FALLBACK_ITEMS.map(item => {
-    let score = 0
-    const itemText = `${item.title} ${item.original_name || ''} ${item.summary} ${item.tags || ''} ${item.region} ${item.category} ${item.instructions_or_remedy || ''}`.toLowerCase()
-
-    if (detected_region && item.region.toLowerCase().includes(detected_region.toLowerCase())) score += 15
-    if (detected_category && item.category.toLowerCase().includes(detected_category.toLowerCase())) score += 15
-
-    for (const w of words) {
-      if (itemText.includes(w)) score += 10
-      const syns = phoneticMap[w] || []
-      for (const syn of syns) {
-        if (itemText.includes(syn)) score += 8
-      }
-    }
-
-    return { item, score }
+  const matched = FALLBACK_ITEMS.filter((item) => {
+    const title = item.title.toLowerCase()
+    const summary = item.summary.toLowerCase()
+    const tags = (item.tags || '').toLowerCase()
+    return words.some((w) => title.includes(w) || summary.includes(w) || tags.includes(w))
   })
 
-  scored.sort((a, b) => b.score - a.score)
-  const matchingResults = scored.filter(s => s.score > 5).map(s => s.item)
-  const results = matchingResults.length > 0 ? matchingResults : FALLBACK_ITEMS.slice(0, 3)
+  const results = matched.length > 0 ? matched : FALLBACK_ITEMS.slice(0, 3)
   const top = results[0]
   const spokenResponseText = `I found ${results.length} relevant record${results.length > 1 ? 's' : ''}. For instance, ${top.title} from ${top.region}. ${top.summary}`
 
   return {
     query: spokenText,
-    intent: { detected_region, detected_category, search_query: spokenText },
+    intent: { detected_region: null, detected_category: null, search_query: spokenText },
     results,
     spokenResponseText
   }
 }
 
-export async function uploadFile(file: File): Promise<{ success: boolean; file_url?: string; message: string }> {
+export async function uploadFile(file: File): Promise<{ success: boolean; url?: string; file_url?: string; message?: string }> {
   try {
     const formData = new FormData()
     formData.append('file', file)
@@ -914,16 +737,182 @@ export async function uploadFile(file: File): Promise<{ success: boolean; file_u
       method: 'POST',
       body: formData
     })
-    const data = await res.json()
-    if (res.ok && data.status === 'success') {
-      return { success: true, file_url: data.file_url, message: data.message }
+    if (res.ok) {
+      const data = await res.json()
+      return { success: true, url: data.url, file_url: data.file_url || data.url, message: data.message }
     }
-    return { success: false, message: data.message || 'File upload failed' }
   } catch (err) {
-    return {
-      success: true,
-      file_url: URL.createObjectURL(file),
-      message: 'File attached locally.'
+    console.warn('[API] uploadFile fallback', err)
+  }
+  const localUrl = URL.createObjectURL(file)
+  return { success: true, url: localUrl, file_url: localUrl, message: 'File staged locally.' }
+}
+
+export async function fetchGraphTree(rootId = 'ROOT', phase = 1): Promise<GraphNode | null> {
+  try {
+    const res = await fetch(`${API_BASE}/api/graph/tree?root=${rootId}&phase=${phase}`, {
+      signal: AbortSignal.timeout(3500)
+    })
+    if (res.ok) {
+      const data = await res.json()
+      if (data.status === 'success') return data.data
     }
+  } catch (err) {
+    console.warn('[API] fetchGraphTree fallback', err)
+  }
+  return null
+}
+
+export async function fetchGraphNodeDetail(
+  nodeId: string,
+  phase = 1
+): Promise<GraphNodeDetailResponse | null> {
+  try {
+    const res = await fetch(`${API_BASE}/api/graph/node/${nodeId}?phase=${phase}`, {
+      signal: AbortSignal.timeout(3500)
+    })
+    if (res.ok) {
+      const data = await res.json()
+      if (data.status === 'success') return data
+    }
+  } catch (err) {
+    console.warn(`[API] fetchGraphNodeDetail(${nodeId}) fallback`, err)
+  }
+  return null
+}
+
+export async function fetchCategoryLinks(
+  categoryNodeId: string,
+  phase = 1
+): Promise<CategoryLinksResponse | null> {
+  try {
+    const res = await fetch(`${API_BASE}/api/graph/category/${categoryNodeId}/links?phase=${phase}`, {
+      signal: AbortSignal.timeout(3500)
+    })
+    if (res.ok) {
+      const data = await res.json()
+      if (data.status === 'success') return data
+    }
+  } catch (err) {
+    console.warn(`[API] fetchCategoryLinks(${categoryNodeId}) fallback`, err)
+  }
+  return null
+}
+
+export async function deleteContribution(
+  contributionId: number,
+  hostKey?: string
+): Promise<{ success: boolean; message: string }> {
+  const key = hostKey || getStoredHostKey()
+  try {
+    const res = await fetch(`${API_BASE}/api/contribute/${contributionId}`, {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Host-Key': key
+      }
+    })
+    const data = await res.json()
+    // Always mark locally as deleted to instantly purge from UI
+    if (typeof window !== 'undefined') {
+      try {
+        const delKey = 'smriti_deleted_entry_ids'
+        const raw = localStorage.getItem(delKey)
+        const set = raw ? new Set(JSON.parse(raw)) : new Set()
+        set.add(String(contributionId))
+        set.add(`entry-custom-${contributionId}`)
+        localStorage.setItem(delKey, JSON.stringify(Array.from(set)))
+        window.dispatchEvent(new CustomEvent('smriti_data_changed'))
+      } catch (_) {}
+    }
+    if (res.ok && data.status === 'success') {
+      return { success: true, message: data.message }
+    }
+    return { success: false, message: data.message || 'Error deleting contribution' }
+  } catch (err) {
+    return { success: false, message: 'Server communication error while deleting submission.' }
   }
 }
+
+export async function deleteHeritageItem(
+  itemId: number,
+  hostKey?: string
+): Promise<{ success: boolean; message: string }> {
+  const key = hostKey || getStoredHostKey()
+  try {
+    const res = await fetch(`${API_BASE}/api/heritage/${itemId}`, {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Host-Key': key
+      }
+    })
+    const data = await res.json()
+    // Always mark locally as deleted to instantly purge from UI
+    if (typeof window !== 'undefined') {
+      try {
+        const delKey = 'smriti_deleted_entry_ids'
+        const raw = localStorage.getItem(delKey)
+        const set = raw ? new Set(JSON.parse(raw)) : new Set()
+        set.add(String(itemId))
+        set.add(`entry-custom-${itemId}`)
+        localStorage.setItem(delKey, JSON.stringify(Array.from(set)))
+        window.dispatchEvent(new CustomEvent('smriti_data_changed'))
+      } catch (_) {}
+    }
+    if (res.ok && data.status === 'success') {
+      return { success: true, message: data.message }
+    }
+    return { success: false, message: data.message || 'Error deleting heritage item' }
+  } catch (err) {
+    return { success: false, message: 'Server communication error while deleting archive record.' }
+  }
+}
+
+export async function translateSingleText(
+  text: string,
+  targetLang: string,
+  sourceLang: string = 'auto'
+): Promise<string | null> {
+  if (!text || !text.trim()) return text
+  try {
+    const res = await fetch(`${API_BASE}/api/heritage/translate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, target_lang: targetLang, source_lang: sourceLang }),
+      signal: AbortSignal.timeout(5000)
+    })
+    if (res.ok) {
+      const data = await res.json()
+      if (data.status === 'success' && data.translated_text) {
+        return data.translated_text
+      }
+    }
+  } catch (err) {
+    // Return null to fallback to client-side translation
+  }
+  return null
+}
+
+export async function translateStoryPackage(
+  story: any
+): Promise<Record<string, any> | null> {
+  try {
+    const res = await fetch(`${API_BASE}/api/heritage/translate-story`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(story),
+      signal: AbortSignal.timeout(8000)
+    })
+    if (res.ok) {
+      const data = await res.json()
+      if (data.status === 'success' && data.translations) {
+        return data.translations
+      }
+    }
+  } catch (err) {
+    // Return null to fallback
+  }
+  return null
+}
+

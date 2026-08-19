@@ -1,7 +1,24 @@
 import React, { useState } from 'react'
-import { Mic, MicOff, Volume2, Square, Sparkles, X, Compass, Tag, MapPin, ArrowRight, RotateCcw } from 'lucide-react'
+import {
+  Mic,
+  MicOff,
+  Volume2,
+  Square,
+  Sparkles,
+  X,
+  Compass,
+  Tag,
+  MapPin,
+  ArrowRight,
+  RotateCcw,
+  Globe
+} from 'lucide-react'
 import { processVoiceQuery, HeritageItem } from '@/lib/api'
-import { useAccessibility } from '@/context/AccessibilityContext'
+import {
+  useAccessibility,
+  SUPPORTED_LANGUAGES,
+  SupportedLanguage
+} from '@/context/AccessibilityContext'
 import { useRealtimeTranscription } from '@/hooks/useRealtimeTranscription'
 
 interface VoiceAssistantModalProps {
@@ -15,10 +32,9 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
   onClose,
   onOpenItem
 }) => {
-  const { speakText, stopSpeech, isSpeaking } = useAccessibility()
+  const { speakText, stopSpeech, isSpeaking, language, setLanguage, t } = useAccessibility()
   const [isProcessing, setIsProcessing] = useState(false)
   const [lastResponse, setLastResponse] = useState<any>(null)
-  const [selectedLanguage, setSelectedLanguage] = useState('en-US')
 
   // Real-time speech-to-text hook
   const {
@@ -35,11 +51,14 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
 
   if (!isOpen) return null
 
+  const currentLangOption = SUPPORTED_LANGUAGES.find((l) => l.code === language)
+  const currentSpeechLocale = currentLangOption?.speechLocale || 'en-IN'
+
   const handleStartListening = () => {
     stopSpeech()
     resetTranscript()
     setLastResponse(null)
-    startTranscription(selectedLanguage)
+    startTranscription(currentSpeechLocale)
   }
 
   const handleStopListening = () => {
@@ -56,9 +75,9 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
     setLastResponse(result)
     setIsProcessing(false)
 
-    // Voice narration
+    // Voice narration in the selected audio language
     if (result.spokenResponseText) {
-      speakText(result.spokenResponseText)
+      speakText(result.spokenResponseText, language)
     }
   }
 
@@ -82,11 +101,14 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
               <Mic className="w-6 h-6" />
             </div>
             <div>
-              <h2 id="voice-modal-title" className="text-xl sm:text-2xl font-serif font-bold text-foreground">
-                Smriti Vani — Spoken Folklore & Lore Keeper
+              <h2
+                id="voice-modal-title"
+                className="text-xl sm:text-2xl font-serif font-bold text-foreground"
+              >
+                Smriti Vani — Spoken Folklore Keeper
               </h2>
               <p className="text-xs sm:text-sm text-muted-foreground">
-                Live real-time oral inquiry into ancient medicines, oral myths, and regional rites.
+                Oral inquiry into ancient remedies and folklores with native accents.
               </p>
             </div>
           </div>
@@ -103,8 +125,32 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
           </button>
         </div>
 
+        {/* Audio Language Quick Bar */}
+        <div className="my-3 p-3 rounded-2xl bg-muted/40 border border-border flex items-center justify-between gap-3 flex-wrap">
+          <span className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5">
+            <Globe className="w-3.5 h-3.5 text-primary" />
+            <span>Spoken Voice Language:</span>
+          </span>
+          <div className="flex items-center gap-1.5 flex-wrap">
+            {SUPPORTED_LANGUAGES.map((l) => (
+              <button
+                key={l.code}
+                type="button"
+                onClick={() => setLanguage(l.code)}
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all border cursor-pointer ${
+                  language === l.code
+                    ? 'bg-primary text-primary-foreground border-primary font-bold shadow-sm'
+                    : 'bg-card border-border text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                {l.nativeName}
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Central Audio Microphone Interface with Live Waveform */}
-        <div className="my-6 flex flex-col items-center justify-center text-center space-y-4">
+        <div className="my-4 flex flex-col items-center justify-center text-center space-y-4">
           <button
             type="button"
             onClick={isListening ? handleStopListening : handleStartListening}
@@ -123,7 +169,7 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
               {isListening ? (
                 <span className="text-red-400 font-bold flex items-center justify-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
-                  Transcribing Voice Live... (Click mic to query)
+                  Transcribing Voice ({currentSpeechLocale})... (Click mic to query)
                 </span>
               ) : isProcessing ? (
                 'Searching knowledge DAG for answers...'
@@ -138,9 +184,9 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
                 {Array.from({ length: 16 }).map((_, idx) => (
                   <div
                     key={idx}
-                    className="flex-1 rounded-full transition-all duration-100 bg-amber-400"
+                    className="flex-1 bg-gradient-to-t from-red-500 to-amber-400 rounded-full transition-all duration-75"
                     style={{
-                      height: `${Math.max(20, Math.min(100, audioLevel * 100 * (1 + Math.sin(idx))))}%`
+                      height: `${Math.min(100, Math.max(15, (audioLevel * 100 * (idx + 1)) % 100))}%`
                     }}
                   />
                 ))}
@@ -148,54 +194,37 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
             )}
           </div>
 
-          {/* Live Real-time Streaming Transcript Output */}
-          <div className="w-full max-w-lg mt-2 space-y-2">
-            <div className="p-4 rounded-2xl bg-muted/40 border border-border text-sm min-h-[64px] flex items-center justify-center text-center shadow-inner">
-              {transcript || interimTranscript ? (
-                <div>
-                  <span className="text-foreground font-medium">{transcript}</span>
-                  {interimTranscript && (
-                    <span className="text-amber-400 italic ml-1 animate-pulse font-medium">
-                      {interimTranscript}
-                    </span>
-                  )}
-                </div>
-              ) : (
-                <span className="text-muted-foreground text-xs">
-                  Your spoken words will appear here in real time...
-                </span>
-              )}
-            </div>
-
-            {transcript && (
-              <div className="flex items-center justify-center gap-3">
+          {/* Real-time transcribed text box */}
+          <div className="w-full min-h-16 p-4 rounded-2xl bg-card border border-border text-left shadow-inner flex flex-col justify-between">
+            <div className="text-xs text-muted-foreground flex items-center justify-between">
+              <span>Your Spoken Voice Inquiry:</span>
+              {transcript && (
                 <button
-                  type="button"
-                  onClick={() => handleProcessQuery(transcript)}
-                  className="px-5 py-2 rounded-full bg-primary text-primary-foreground text-xs font-bold shadow-lg hover:scale-105 transition-transform cursor-pointer flex items-center gap-1.5"
-                >
-                  <Sparkles className="w-3.5 h-3.5" /> Submit Inquiry
-                </button>
-                <button
-                  type="button"
                   onClick={resetTranscript}
-                  className="text-xs text-muted-foreground hover:text-foreground underline flex items-center gap-1 cursor-pointer"
+                  className="text-xs text-primary hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" /> Clear
                 </button>
-              </div>
-            )}
+              )}
+            </div>
+            <p className="text-sm font-medium text-foreground mt-1 min-h-6">
+              {transcript || interimTranscript || (
+                <span className="text-muted-foreground/60 italic font-light">
+                  &ldquo;Ask about Ayurveda Triphala, Popol Vuh creation myth, or Australian Dreamtime
+                  reminders...&rdquo;
+                </span>
+              )}
+            </p>
           </div>
         </div>
 
-        {/* AI Intent & Results Output */}
+        {/* Processed Results & Knowledge Graph Extraction */}
         {lastResponse && (
-          <div className="p-5 rounded-2xl bg-muted/30 border border-border space-y-4 mb-6 animate-fade-rise">
-            {/* Intent Badges */}
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-semibold text-muted-foreground">Detected Intent:</span>
+          <div className="space-y-4 my-2 p-4 rounded-2xl bg-muted/20 border border-border/80 text-left animate-fade-rise">
+            {/* Intent Badge */}
+            <div className="flex items-center gap-2 flex-wrap text-xs">
               {lastResponse.intent?.detected_region && (
-                <span className="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-medium">
+                <span className="px-2.5 py-0.5 rounded-full bg-primary/20 text-primary border border-primary/30 font-medium">
                   Region: {lastResponse.intent.detected_region}
                 </span>
               )}
@@ -214,10 +243,18 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
                 </span>
                 <button
                   type="button"
-                  onClick={() => (isSpeaking ? stopSpeech() : speakText(lastResponse.spokenResponseText))}
+                  onClick={() =>
+                    isSpeaking
+                      ? stopSpeech()
+                      : speakText(lastResponse.spokenResponseText, language)
+                  }
                   className="text-xs text-muted-foreground hover:text-foreground underline flex items-center gap-1 cursor-pointer"
                 >
-                  {isSpeaking ? <Square className="w-3 h-3 fill-current" /> : <Volume2 className="w-3 h-3" />}
+                  {isSpeaking ? (
+                    <Square className="w-3 h-3 fill-current" />
+                  ) : (
+                    <Volume2 className="w-3 h-3" />
+                  )}
                   {isSpeaking ? 'Mute' : 'Replay Voice'}
                 </button>
               </div>

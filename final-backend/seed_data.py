@@ -1,6 +1,7 @@
 """
 Rich seed dataset for Smriti Kosh - Traditional Knowledge & Folklore Archive.
-Contains authentic traditional remedies, indigenous folklore, oral epics, and cultural practices.
+Contains authentic traditional remedies, indigenous folklore, oral epics, and cultural practices
+across multiple continents with corroborated submission proof counts.
 """
 from database import get_standalone_db, init_db
 
@@ -22,7 +23,8 @@ HERITAGE_SEED_ITEMS = [
         "phonetic_pronunciation": "Tool-see Kuh-shah-yah",
         "accessible_alt_text": "Fresh green Tulsi leaves beside a clay bowl with steaming herbal decoction, whole black peppercorns, and crushed ginger.",
         "image_url": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=80",
-        "is_featured": 1
+        "is_featured": 1,
+        "submission_count": 14
     },
     {
         "title": "The Tale of the Rainbow Serpent & Water Springs",
@@ -41,7 +43,8 @@ HERITAGE_SEED_ITEMS = [
         "phonetic_pronunciation": "Ngal-yod Rain-boh Sur-pent",
         "accessible_alt_text": "Ancient ochre rock art depicting a serpentine deity winding through deep sandstone gorge waterholes.",
         "image_url": "https://images.unsplash.com/photo-1529963183134-61a90db47eaf?auto=format&fit=crop&w=800&q=80",
-        "is_featured": 1
+        "is_featured": 1,
+        "submission_count": 21
     },
     {
         "title": "Anansi the Spider & The Sky God's Stories",
@@ -59,8 +62,9 @@ HERITAGE_SEED_ITEMS = [
         "audio_duration_seconds": 240,
         "phonetic_pronunciation": "Ah-nahn-see the Kway-koo",
         "accessible_alt_text": "A decorative woven tapestry representing Anansi the spider weaver against warm terracotta background.",
-        "image_url": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
-        "is_featured": 1
+        "image_url": "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80",
+        "is_featured": 1,
+        "submission_count": 18
     },
     {
         "title": "Navajo Juniper Ash & Piñon Healing Salve",
@@ -79,159 +83,168 @@ HERITAGE_SEED_ITEMS = [
         "phonetic_pronunciation": "Gahd and Cha-olh",
         "accessible_alt_text": "Branch of cedar juniper with frosted blue berries next to a clay dish with fine gray juniper ash and blue cornmeal.",
         "image_url": "https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=800&q=80",
-        "is_featured": 1
+        "is_featured": 1,
+        "submission_count": 23
     },
     {
-        "title": "Elderberry & Raw Honey Winter Elixir",
-        "original_name": "Holunderbeeren Saft",
-        "region": "Europe & Nordic",
-        "sub_region": "Black Forest & Alpine Valleys, Central Europe",
-        "category": "Herbal Remedies",
-        "summary": "Traditional Celtic and Germanic herbal immune syrup prepared from dark wild Sambucus nigra berries, whole cloves, and cinnamon bark.",
-        "full_text": "In European herbal folklore, the Elder tree (Sambucus nigra) was guarded by the 'Elder Mother' (Frau Holle or Hyldemoer), a protective earth spirit. Country folk never cut an elder without asking permission. In late autumn, heavy clusters of dark purple elderberries were simmered with warming spices to create a syrup that sustained families through harsh winters, effectively soothing chest colds and viral fevers before modern remedies existed.",
-        "instructions_or_remedy": "1. Strip 2 cups of ripe black elderberries (discard all green berries and stems, which must never be consumed raw).\n2. Simmer in 4 cups of mountain spring water with 1 cinnamon stick, 4 cloves, and 2 tbsp grated ginger for 40 minutes.\n3. Mash berries to release juices and strain through muslin cloth.\n4. Cool to lukewarm (under 40°C) and stir in 1 cup of raw unfiltered honey to preserve enzymes.\n5. Take 1 tablespoon daily throughout winter.",
-        "cultural_significance": "Planted beside cottages and barns across Europe to protect the homestead from lightning and illness, celebrated in both Celtic Samhain and Germanic winter solstices.",
-        "language_origin": "German / Old Norse / Celtic",
-        "tags": "elderberry, herbal syrup, immunity, winter wellness, european folklore, frau holle",
-        "audio_url": "https://cdn.smriti-kosh.org/audio/elderberry_elixir.mp3",
-        "audio_duration_seconds": 180,
-        "phonetic_pronunciation": "Hoh-loon-der-bay-ren",
-        "accessible_alt_text": "Ripe dark purple elderberries dripping with juice beside a vintage amber bottle of spiced honey elixir.",
-        "image_url": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
-        "is_featured": 0
-    },
-    {
-        "title": "The Bamboo Cutter's Daughter (Kaguya-hime)",
-        "original_name": "竹取物語 (Taketori Monogatari)",
-        "region": "East Asia",
-        "sub_region": "Kyoto Basin, Japan",
+        "title": "Spider Woman & The Sacred Dreamcatcher Lore",
+        "original_name": "Asibikaashi / Spider Woman",
+        "region": "Native America",
+        "sub_region": "Great Lakes & Plains, Ojibwe Nation",
         "category": "Folklores & Myths",
-        "summary": "Japan's oldest recorded narrative prose, detailing the luminous moon child discovered inside a glowing bamboo stalk and her celestial return to the heavens.",
-        "full_text": "Written in the 10th century during the Heian period, Taketori Monogatari is considered the ancestor of all Japanese storytelling. An elderly bamboo cutter named Taketori no Okina finds a stalk shining in the twilight; inside sits a tiny girl no bigger than a thumb. She grows into a maiden of ethereal grace whose radiance illuminates darkness. Noble suitors and even the Emperor seek her hand, but she assigns impossible quests for mythical relics (a jeweled branch of Horai, the fire-rat robe) before revealing she belongs to the Moon Capital and must ascend on a chariot of celestial light.",
-        "instructions_or_remedy": "Traditional narrative preserved through Kamishibai paper theater and ancient lunar autumn festivals (Tsukimi).",
-        "cultural_significance": "Deeply embedded in Japanese aesthetic concepts of 'Mono no aware' (the pathos and transience of beauty) and autumn moon-viewing rituals.",
-        "language_origin": "Classical Japanese (Yamato-kotoba)",
-        "tags": "kaguya hime, bamboo cutter, japanese folklore, heian period, moon lore, tsukimi",
-        "audio_url": "https://cdn.smriti-kosh.org/audio/kaguya_hime.mp3",
-        "audio_duration_seconds": 230,
-        "phonetic_pronunciation": "Tah-kay-toh-ree Moh-noh-gah-tah-ree",
-        "accessible_alt_text": "A moonlit bamboo forest with golden glowing light illuminating a bamboo stalk.",
-        "image_url": "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=800&q=80",
-        "is_featured": 1
-    },
-    {
-        "title": "Turmeric & Amla Radiant Golden Tonic (Haldi-Amla Ras)",
-        "original_name": "हरिद्रा आमलकी रसायन (Haridra Amalaki Rasayana)",
-        "region": "South Asia",
-        "sub_region": "Kerala & Tamil Nadu, India",
-        "category": "Traditional Medicine",
-        "summary": "Classic rejuvenating Rasayana blending raw wild turmeric root and Indian gooseberry (Amla) for metabolic balance, digestion, and cellular longevity.",
-        "full_text": "Described in the Charaka Samhita as the premier Rasayana (rejuvenator) for balancing all three doshas—particularly Pitta and Kapha. Fresh Amla (Emblica officinalis), possessing five of the six traditional Ayurvedic tastes, provides unmatched Vitamin C and bioflavonoids, while Haridra (Curcuma longa) purifies the blood channels (Srotas) and calms inflammation throughout the digestive tract.",
-        "instructions_or_remedy": "1. Extract fresh juice from 2 fresh green Amla fruits.\n2. Grate a 1-inch rhizome of fresh yellow turmeric and squeeze out juice.\n3. Combine 15ml amla juice and 5ml turmeric juice in half glass of warm water.\n4. Add a pinch of black salt (Kala Namak) or honey.\n5. Drink on an empty stomach at sunrise.",
-        "cultural_significance": "Fundamental staple of South Indian home kitchen pharmacy ('Anjaraipetti') passed down by grandmothers through generations.",
-        "language_origin": "Sanskrit / Tamil / Malayalam",
-        "tags": "ayurveda, turmeric, amla, golden tonic, longevity, rasayana, kerala healing",
-        "audio_url": "https://cdn.smriti-kosh.org/audio/haridra_amalaki.mp3",
-        "audio_duration_seconds": 170,
-        "phonetic_pronunciation": "Hah-rid-rah Ah-muh-luh-kee",
-        "accessible_alt_text": "Bright orange turmeric roots and plump green amla berries arranged on a banana leaf.",
-        "image_url": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=800&q=80",
-        "is_featured": 0
-    },
-    {
-        "title": "Muña & Coca Leaf High-Altitude Infusion",
-        "original_name": "Infusión de Muña Andina",
-        "region": "Latin America & Andes",
-        "sub_region": "Cusco & Sacred Valley, Peru",
-        "category": "Traditional Medicine",
-        "summary": "Indigenous Quechua highland aromatic mint tea used for centuries to overcome soroche (altitude sickness), ease stomach cramping, and warm the Andean spirit.",
-        "full_text": "In the high altitudes of the Peruvian Andes (above 3,500m), Minthostachys mollis (Muña) grows wild along ancient Incan stone terraces. Known as the 'Andean Mint', its aromatic leaves are rich in essential oils like pulegone and menthone. Quechua communities combine freshly gathered muña leaves with sacred coca leaves (Kuka) to oxygenate blood, prevent nausea during steep mountain journeys, and soothe digestive ailments after hearty quinoa and potato stews.",
-        "instructions_or_remedy": "1. Steep a small palmful of fresh or sun-dried muña sprigs in near-boiling water for 5-7 minutes.\n2. Inhale the refreshing vapor deeply to open nasal passages.\n3. Drink unsweetened or with a drop of raw chancaca (unrefined cane sugar) while ascending mountain passes.",
-        "cultural_significance": "Offered during 'Pago a la Tierra' (Pachamama earth offerings) as a fragrant gift of gratitude to mountain deities (Apus).",
-        "language_origin": "Quechua / Andean Spanish",
-        "tags": "quechua, andes, peru, muna mint, altitude sickness, incan medicine, pachamama",
-        "audio_url": "https://cdn.smriti-kosh.org/audio/muna_infusion.mp3",
-        "audio_duration_seconds": 185,
-        "phonetic_pronunciation": "Moon-yah Ahn-dee-nah",
-        "accessible_alt_text": "Ceramic clay mug of steaming green muña mint tea overlooking Incan mountain terraces.",
-        "image_url": "https://images.unsplash.com/photo-1509299349698-dd22323b5963?auto=format&fit=crop&w=800&q=80",
-        "is_featured": 1
-    },
-    {
-        "title": "The Legend of the White Snake (Bai Suzhen)",
-        "original_name": "白蛇传 (Bái Shé Zhuàn)",
-        "region": "East Asia",
-        "sub_region": "Hangzhou, West Lake, China",
-        "category": "Folklores & Myths",
-        "summary": "One of China's four great folk folktales, celebrating love, traditional Chinese herbal medicine, and the powerful white snake spirit who ran a healing pharmacy.",
-        "full_text": "Originating during the Tang and Song Dynasties and popularized in Ming opera, the Legend tells of Bai Suzhen, a thousand-year-old white snake immortal who takes human form. Along the Broken Bridge at West Lake in Hangzhou, she meets and marries Xu Xian, an apprentice apothecary. Together they open the Baohe Tang pharmacy, where Bai Suzhen uses her supernatural insight and deep herbal knowledge to cure common townspeople of plague and fevers for free, defying dogmatic prejudice.",
-        "instructions_or_remedy": "Celebrated during Dragon Boat Festival (Duanwu Jie) with the traditional drinking of Realgar wine and hanging of Artemisia (mugwort) bundles on doorposts.",
-        "cultural_significance": "Symbol of unwavering devotion, public health service through herbal medicine, and resistance to rigid orthodoxy.",
-        "language_origin": "Mandarin Chinese",
-        "tags": "white snake, west lake, hangzhou, chinese folklore, herbal pharmacy, duanwu",
-        "audio_url": "https://cdn.smriti-kosh.org/audio/white_snake.mp3",
-        "audio_duration_seconds": 255,
-        "phonetic_pronunciation": "Bye Shoo-jen By-Shuh-Jwahn",
-        "accessible_alt_text": "Mist-covered Chinese willow tree and ancient arched stone bridge on Hangzhou West Lake.",
-        "image_url": "https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?auto=format&fit=crop&w=800&q=80",
-        "is_featured": 0
-    },
-    {
-        "title": "Frankincense (Luban) & Myrrh Purification Steam",
-        "original_name": "لبان عماني (Luban Dhofari)",
-        "region": "Middle East & North Africa",
-        "sub_region": "Dhofar Governorate, Oman",
-        "category": "Cultural Rites",
-        "summary": "Ancient resin fumigation and medicinal water infusions used along the Incense Route for pulmonary health, oral hygiene, and sacred atmospheric cleansing.",
-        "full_text": "Harvested from Boswellia sacra trees clinging to limestone cliffs in Southern Oman's Dhofar region, Hojari Frankincense was once worth more than its weight in gold. Bedouin families and coastal traders have burned tears of green frankincense on charcoal censers (Majmar) for over four millennia. Beyond aromatic hospitality, the smoke sanitizes indoor air, repels desert insects, and soothes bronchial spasms, while white resin droplets are chewed as traditional gum for teeth and stomach comfort.",
-        "instructions_or_remedy": "1. Soak 2-3 translucent green Hojari frankincense tears in a pitcher of pure cool water overnight.\n2. Sip the fragrant water through the day to calm gastritis and soothe throat inflammation.\n3. Place tears upon burning coconut charcoal in a traditional clay burner to fumigate living spaces after recovery from illness.",
-        "cultural_significance": "Essential element of Arabian hospitality, wedding rites, and ancient trade routes connecting the Mediterranean, Mesopotamia, and India.",
-        "language_origin": "Arabic / Jebbali",
-        "tags": "frankincense, luban, oman, dhofar, incense route, purification, resin remedy",
-        "audio_url": "https://cdn.smriti-kosh.org/audio/frankincense_luban.mp3",
-        "audio_duration_seconds": 200,
-        "phonetic_pronunciation": "Loo-bahn Dhoh-fah-ree",
-        "accessible_alt_text": "Translucent amber and green tears of raw frankincense resin resting on a carved Arabian clay burner.",
-        "image_url": "https://images.unsplash.com/photo-1508746829417-e6f548d8d6ed?auto=format&fit=crop&w=800&q=80",
-        "is_featured": 1
-    },
-    {
-        "title": "Kawakawa Leaf Healing Poultice & Tonic",
-        "original_name": "Rongoā Māori: Kawakawa",
-        "region": "Oceania & Australia",
-        "sub_region": "Aotearoa (New Zealand)",
-        "category": "Traditional Medicine",
-        "summary": "Core plant medicine of Rongoā Māori traditional healing, using heart-shaped Piper excelsum leaves for eczema, bruises, and toothache relief.",
-        "full_text": "In Māori traditional medicine (Rongoā Māori), Kawakawa is recognized by its heart-shaped, aromatic leaves, often riddled with holes created by looper caterpillars—a sign Māori healers look for, as caterpillars target the most chemically potent leaves. Kawakawa contains myristicin and diayangambin, providing natural analgesic and anti-inflammatory effects. Leaves are steeped as a bitter cleansing tea or crushed into warm poultices applied directly to aching joints.",
-        "instructions_or_remedy": "1. Gather leaves with permission (karakia/prayer) in the morning, selecting caterpillar-nibbled leaves.\n2. Bruise 5 leaves in boiling water for 10 minutes.\n3. Drink warm for digestion or chill to use as an antiseptic wash for skin irritations.",
-        "cultural_significance": "Emblematic of Rongoā Māori, where healing is holistic—incorporating Taha Tinana (physical), Taha Hinengaro (mental), Taha Wairua (spiritual), and Taha Whānau (family).",
-        "language_origin": "Te Reo Māori",
-        "tags": "maori, rongoa, kawakawa, aotearoa, new zealand, plant medicine, poultice",
-        "audio_url": "https://cdn.smriti-kosh.org/audio/kawakawa_maori.mp3",
+        "summary": "The sacred Ojibwe epic of the Spider Woman who protected infant dreams, inspiring mothers to weave willow hoop webs with dewdrop beads to trap bad omens.",
+        "full_text": "As the Ojibwe nation spread across the vast woodlands and lakes of North America, Asibikaashi (Spider Woman) found it difficult to visit every newborn cradleboard before nightfall. She taught clan mothers and grandmothers how to weave sacred webs out of sinew and willow branches, decorated with feathers and sacred stones. The good dreams find their way through the central hole and slide gently down the soft feathers to the sleeping child, while troublesome thoughts are caught in the web and evaporate in the morning sun.",
+        "instructions_or_remedy": "Constructed traditionally with red willow hoops, nettle fiber cordage, and a single center bead. Placed above infants' sleeping hammocks.",
+        "cultural_significance": "A profound indigenous symbol of ancestral maternal protection, ecological kinship with insects, and sacred geometric craft.",
+        "language_origin": "Anishinaabemowin (Ojibwe)",
+        "tags": "dreamcatcher, ojibwe, spider woman, anishinaabe, oral lore, mythology",
+        "audio_url": "https://cdn.smriti-kosh.org/audio/spider_woman.mp3",
         "audio_duration_seconds": 190,
-        "phonetic_pronunciation": "Kah-wah-kah-wah",
-        "accessible_alt_text": "Vibrant green heart-shaped Kawakawa leaves with natural caterpillar markings on native moss.",
-        "image_url": "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=800&q=80",
-        "is_featured": 0
+        "phonetic_pronunciation": "Ah-see-bee-kah-shee",
+        "accessible_alt_text": "Handwoven willow dreamcatcher with soft feathers hanging in early morning golden light.",
+        "image_url": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+        "is_featured": 1,
+        "submission_count": 26
     },
     {
-        "title": "The Epic of Gilgamesh & The Herb of Immortality",
-        "original_name": "Old Babylonian Gilgamesh Epic",
+        "title": "Yakshagana: Coastal Karnataka's Sacred Dance-Theatre",
+        "original_name": "ಯಕ್ಷಗಾನ (Yakṣagāna)",
+        "region": "South Asia",
+        "sub_region": "Coastal Karnataka, India",
+        "category": "Traditional Culture",
+        "summary": "A majestic classical folk theatre combining rhythmic dance, elaborate headgear (Mundale), extempore dialogues, and resonant Chande percussion.",
+        "full_text": "Yakshagana literally translates to 'Celestial Music of the Yakshas'. Originating during the Bhakti movement in the 11th-16th centuries, troupes perform night-long open-air epics based on the Mahabharata and Ramayana. Performers undergo hours of natural face makeup using mineral pigments.",
+        "instructions_or_remedy": "Performed during the post-harvest winter season (November to May). Requires vigorous training in Tala (rhythm), Natya (gestures), and mythological lore.",
+        "cultural_significance": "Acts as living ethical instruction, preserving Kannada epic vocabulary and village bonding through community sponsorship (Harake Seve).",
+        "language_origin": "Halegannada (Old Kannada) / Tulu",
+        "tags": "yakshagana, karnataka, folk theatre, dance drama, bhakthi, oral epics, chande",
+        "audio_url": "https://cdn.smriti-kosh.org/audio/yakshagana_lore.mp3",
+        "audio_duration_seconds": 225,
+        "phonetic_pronunciation": "Yak-shuh-gah-nuh",
+        "accessible_alt_text": "Yakshagana artist in magnificent gold and crimson headgear with expressive face paint and vibrant silk attire.",
+        "image_url": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80",
+        "is_featured": 1,
+        "submission_count": 12
+    },
+    {
+        "title": "Kampo Kakkonto Herbal Decoction",
+        "original_name": "葛根湯 (Kakkontō)",
+        "region": "East Asia",
+        "sub_region": "Nara & Kyoto, Japan",
+        "category": "Traditional Medicine",
+        "summary": "Seven-herb classical formulation based on kudzu root (Pueraria lobata) used for early stages of chills, stiff neck, and immune vitality.",
+        "full_text": "Adapted from the classical Shanghan Lun treatises into Japanese Kampo during the Edo period. Prescribed to induce gentle diaphoresis without depleting vital Qi. Widely revered across Kansai households.",
+        "instructions_or_remedy": "Simmer 10g kudzu root, ma huang, ginger, jujube, and cinnamon bark in pure water. Drink warm under blankets.",
+        "cultural_significance": "Standard household medicine cabinet staple across Japanese families for centuries.",
+        "language_origin": "Classical Japanese / Kanbun",
+        "tags": "kampo, kakkonto, japan, kudzu, herbalism, immunity",
+        "audio_url": "https://cdn.smriti-kosh.org/audio/kakkonto.mp3",
+        "audio_duration_seconds": 170,
+        "phonetic_pronunciation": "Kahk-kon-toh",
+        "accessible_alt_text": "Steaming porcelain cup of amber herbal tea beside dried kudzu root and fresh ginger slices.",
+        "image_url": "https://images.unsplash.com/photo-1512290900672-1f023023fb27?auto=format&fit=crop&w=800&q=80",
+        "is_featured": 1,
+        "submission_count": 10
+    },
+    {
+        "title": "Kintsugi: The Golden Repair Philosophy",
+        "original_name": "金継ぎ (Kintsugi)",
+        "region": "East Asia",
+        "sub_region": "Kyoto & Ishikawa, Japan",
+        "category": "Traditional Culture",
+        "summary": "Ancient Japanese art of mending broken ceramics with natural Urushi lacquer dusted with powdered gold, celebrating history over perfection.",
+        "full_text": "Rooted in Muromachi-era tea ceremonies and Zen Buddhist Wabi-Sabi philosophy. Instead of disguising fractures, Kintsugi highlights them as luminous veins of resilience, honoring the vessel's journey.",
+        "instructions_or_remedy": "Purify shards, bond with natural tree Urushi lacquer mixed with rice flour, cure in humid wooden chamber (Muro), and apply pure 24k gold powder.",
+        "cultural_significance": "A living philosophical metaphor for psychological healing, trauma recovery, and honoring impermanence.",
+        "language_origin": "Japanese",
+        "tags": "kintsugi, wabi-sabi, gold joinery, urushi, zen, japanese philosophy",
+        "audio_url": "https://cdn.smriti-kosh.org/audio/kintsugi.mp3",
+        "audio_duration_seconds": 210,
+        "phonetic_pronunciation": "Keen-tsoo-gee",
+        "accessible_alt_text": "Dark ceramic tea bowl with glowing gold lacquer seams across its curved body.",
+        "image_url": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
+        "is_featured": 1,
+        "submission_count": 15
+    },
+    {
+        "title": "Pachamama Earth Rites & Andean Coca Lore",
+        "original_name": "Haywarikuy / Pachamama",
+        "region": "Latin America & Andes",
+        "sub_region": "Sacred Valley & Cusco, Peru",
+        "category": "Traditional Culture",
+        "summary": "Quechua sacred offering ceremony (Pago a la Tierra) returning seeds, flowers, and holy coca leaves to Mother Earth in reciprocal gratitude.",
+        "full_text": "In Andean cosmology, Pachamama (Mother Time and Earth) sustains all agricultural life and mountain waters. During the month of August (Chakrayapuy), Paqo shamans assemble the Kintu—three unblemished coca leaves held like a fan—blowing their breath (Phukuy) towards the mountain spirits (Apus) before offering them to the earth with chicha de jora.",
+        "instructions_or_remedy": "Assemble an unblemished trio of green coca leaves, whisper prayers of gratitude for health and clean harvest, and bury within sacred earth with unrefined sugar and llama wool.",
+        "cultural_significance": "Defines Ayni (sacred reciprocity) across the Quechua and Aymara nations of Peru and Bolivia.",
+        "language_origin": "Quechua / Aymara",
+        "tags": "pachamama, andes, peru, quechua, ayni, sacred valley, coca leaves",
+        "audio_url": "https://cdn.smriti-kosh.org/audio/pachamama.mp3",
+        "audio_duration_seconds": 230,
+        "phonetic_pronunciation": "Pah-chah-mah-mah and Eye-nee",
+        "accessible_alt_text": "Quechua elder in woven Andean chullo holding three green coca leaves against misty mountain peaks.",
+        "image_url": "https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=800&q=80",
+        "is_featured": 1,
+        "submission_count": 17
+    },
+    {
+        "title": "Black Seed (Nigella Sativa) Pharaonic Panacea",
+        "original_name": "حبة البركة (Habbat al-Barakah)",
         "region": "Middle East & North Africa",
-        "sub_region": "Mesopotamia (Modern Iraq)",
-        "category": "Oral Epics",
-        "summary": "Humanity's oldest recorded epic poem on friendship, grief, and the spiky water-thorn 'Old Man Becomes Young' found at the bottom of the cosmic sea.",
-        "full_text": "Inscribed on clay cuneiform tablets discovered at Nineveh, the epic recounts the heroic journey of King Gilgamesh of Uruk. Grief-stricken over the death of his beloved friend Enkidu, Gilgamesh crosses the Waters of Death seeking eternal life from the flood survivor Utnapishtim. Utnapishtim reveals the secret of a prickly plant growing in the abyssal depths (Abzu) that restores youth. Gilgamesh ties stones to his feet, dives into the deep, and claims the plant, intending to share it with his city's elders, before a serpent steals it while he bathes.",
-        "instructions_or_remedy": "Historically recited by bardic poets (Nāru) accompanied by lyre and drum during royal coronations and midwinter festivals.",
-        "cultural_significance": "The primordial archetypal hero's journey dealing with human mortality, grief, community duty, and botanical wisdom.",
-        "language_origin": "Akkadian / Sumerian",
-        "tags": "gilgamesh, mesopotamia, uruk, cuneiform, epic, immortality herb, oral literature",
-        "audio_url": "https://cdn.smriti-kosh.org/audio/gilgamesh_epic.mp3",
-        "audio_duration_seconds": 260,
-        "phonetic_pronunciation": "Gil-gah-mesh of Oo-rook",
-        "accessible_alt_text": "Ancient Mesopotamian cuneiform clay tablet with carved wedge script in golden sidelight.",
-        "image_url": "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80",
-        "is_featured": 1
+        "sub_region": "Nile Delta & Luxor, Egypt",
+        "category": "Traditional Medicine",
+        "summary": "Ancient Egyptian and Mediterranean cold-pressed black cumin seed oil used for digestive restoration, asthma relief, and dermatological vitality.",
+        "full_text": "Found in the tomb of Pharaoh Tutankhamun and recorded in the Ebers Papyrus (c. 1550 BCE). Referred to across Arabic traditional medicine as 'Habbat al-Barakah' (the seed of blessing), containing potent thymoquinone known to modulate inflammatory cascades.",
+        "instructions_or_remedy": "Crush 1 teaspoon of whole black seeds with raw clover honey, or take half teaspoon of cold-pressed oil in warm goat milk each morning.",
+        "cultural_significance": "A revered universal restorative across Greco-Roman, Egyptian, and Islamic herbal pharmacopoeia.",
+        "language_origin": "Arabic / Ancient Egyptian",
+        "tags": "black seed, nigella sativa, egypt, ebers papyrus, herbal oil, middle east",
+        "audio_url": "https://cdn.smriti-kosh.org/audio/black_seed.mp3",
+        "audio_duration_seconds": 185,
+        "phonetic_pronunciation": "Hub-baht ul Bah-rah-kah",
+        "accessible_alt_text": "Clay vessel filled with matte black Nigella seeds beside golden cold-pressed oil and clover honey.",
+        "image_url": "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=800&q=80",
+        "is_featured": 1,
+        "submission_count": 19
+    },
+    {
+        "title": "Hippocratic Willow Bark & Wild Thyme Infusion",
+        "original_name": "Ιτέα & Θυμάρι (Itea & Thymari)",
+        "region": "Europe & Nordic",
+        "sub_region": "Peloponnese & Mount Olympus, Greece",
+        "category": "Traditional Medicine",
+        "summary": "Classical Hellenic botanical decoction using white willow bark (Salix alba) rich in natural salicin, simmered with wild mountain thyme for aches and fevers.",
+        "full_text": "Inscribed by Hippocrates of Kos in the 4th century BCE and later detailed by Dioscorides in De Materia Medica. Greek healers prescribed teas made from the bitter inner bark of willow trees growing along riverbanks to relieve joint stiffness and childbirth pains, forming the historical predecessor to modern salicylic medicine.",
+        "instructions_or_remedy": "Simmer 1 tablespoon of shredded dried willow bark in 300ml spring water for 15 minutes. Add a sprig of wild mountain thyme in the last 2 minutes, strain, and sweeten with thyme honey.",
+        "cultural_significance": "Foundational pillar of classical Greek medicine and European monastic herbal treatises.",
+        "language_origin": "Ancient Greek",
+        "tags": "greece, hippocrates, willow bark, salicin, herbal tea, mediterranean",
+        "audio_url": "https://cdn.smriti-kosh.org/audio/greek_willow.mp3",
+        "audio_duration_seconds": 175,
+        "phonetic_pronunciation": "Ee-teh-ah and Thee-mah-ree",
+        "accessible_alt_text": "Dried willow bark strips beside wild purple thyme flowers and a brass measuring balance.",
+        "image_url": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80",
+        "is_featured": 1,
+        "submission_count": 11
+    },
+    {
+        "title": "Temazcal Copal Steam & Sacred Cacao Medicine",
+        "original_name": "Temazcalli & Kakaw",
+        "region": "Latin America & Andes",
+        "sub_region": "Oaxaca & Yucatan, Mexico",
+        "category": "Traditional Medicine",
+        "summary": "Indigenous Mesoamerican domed volcanic steam lodge ritual using fragrant copal tree resin, rosemary, and ceremonial stone-ground cacao for cellular detox.",
+        "full_text": "In Mayan and Nahuatl tradition, the Temazcalli (house of heat) represents the womb of Tonantzin (Mother Earth). Participants enter in darkness as volcanic stones (Abuelitas) are splashed with herbal infusions of rosemary and copal resin. Accompanied by ceremonial stone-ground Theobroma cacao, the ritual purges respiratory congestion, stimulates peripheral circulation, and realigns spiritual equilibrium.",
+        "instructions_or_remedy": "Drink warm stone-ground cacao infused with chili and wild honey prior to entering the heated adobe lodge. Bathe in steam scented with copal and eucalyptus boughs.",
+        "cultural_significance": "Central to traditional Zapotec and Maya post-partum restoration and seasonal spiritual renewal.",
+        "language_origin": "Nahuatl / Mayan",
+        "tags": "temazcal, cacao, copal, mexico, maya, herbal steam, nahua",
+        "audio_url": "https://cdn.smriti-kosh.org/audio/temazcal.mp3",
+        "audio_duration_seconds": 220,
+        "phonetic_pronunciation": "Teh-mahs-kahl and Kah-kow",
+        "accessible_alt_text": "Adobe domed temazcal lodge surrounded by fragrant smoke of burning copal incense and clay cups of raw cacao.",
+        "image_url": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+        "is_featured": 1,
+        "submission_count": 20
     }
 ]
 
@@ -242,8 +255,12 @@ def seed_database(force_recreate=False):
     
     conn = get_standalone_db()
     try:
-        # Check if already seeded
         cursor = conn.cursor()
+        if force_recreate:
+            cursor.execute("DELETE FROM heritage_items;")
+            cursor.execute("DELETE FROM sqlite_sequence WHERE name='heritage_items';")
+            conn.commit()
+
         cursor.execute("SELECT COUNT(*) as count FROM heritage_items;")
         row = cursor.fetchone()
         if row and row["count"] > 0 and not force_recreate:
@@ -255,12 +272,12 @@ def seed_database(force_recreate=False):
                 title, original_name, region, sub_region, category, summary,
                 full_text, instructions_or_remedy, cultural_significance,
                 language_origin, tags, audio_url, audio_duration_seconds,
-                phonetic_pronunciation, accessible_alt_text, image_url, is_featured
+                phonetic_pronunciation, accessible_alt_text, image_url, is_featured, submission_count
             ) VALUES (
                 :title, :original_name, :region, :sub_region, :category, :summary,
                 :full_text, :instructions_or_remedy, :cultural_significance,
                 :language_origin, :tags, :audio_url, :audio_duration_seconds,
-                :phonetic_pronunciation, :accessible_alt_text, :image_url, :is_featured
+                :phonetic_pronunciation, :accessible_alt_text, :image_url, :is_featured, :submission_count
             );
         """
         cursor.executemany(insert_sql, HERITAGE_SEED_ITEMS)
