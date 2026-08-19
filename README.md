@@ -18,7 +18,7 @@ C:\Projects\SK\
 ├── data/                       # Persistent archive data exports (JSON, CSV, SQLite, Metadata)
 │   └── data/                   # 157+ rich heritage items, DAG edges, and dataset metadata
 │
-├── final-backend/              # High-performance Flask RESTful API & Translation Microservice
+├── backend/                    # High-performance Flask RESTful API & Translation Microservice
 │   ├── routes/
 │   │   ├── heritage.py         # Heritage items CRUD, search, delete & /translate endpoints
 │   │   ├── contribute.py       # Submission ingestion, moderation, status & delete
@@ -34,7 +34,7 @@ C:\Projects\SK\
 │   ├── database.py             # Thread-safe SQLite connection manager with WAL mode
 │   └── smriti_kosh.db          # Primary SQLite database
 │
-└── final_frontend/             # React 19 + TypeScript + Vite + Tailwind CSS + Three.js
+└── frontend/                   # React 19 + TypeScript + Vite + Tailwind CSS + Three.js
     ├── src/
     │   ├── context/
     │   │   └── AccessibilityContext.tsx # 4 Themes, 4 Text Scales, Speech Rate, Multilingual TTS
@@ -135,7 +135,7 @@ C:\Projects\SK\
 
 ### 1. Start the Flask Backend
 ```bash
-cd final-backend
+cd backend
 pip install -r requirements.txt
 python app.py
 ```
@@ -143,7 +143,7 @@ python app.py
 
 ### 2. Start the React Frontend
 ```bash
-cd final_frontend
+cd frontend
 npm install
 npm run dev
 ```
@@ -151,14 +151,14 @@ npm run dev
 
 ### 3. Production Build
 ```bash
-cd final_frontend
+cd frontend
 npm run build
 ```
-> Generates production bundles in `final_frontend/dist/`.
+> Generates production bundles in `frontend/dist/`.
 
 ### 4. Run Test Suite
 ```bash
-cd final-backend
+cd backend
 python -m unittest test_app.py test_graph.py test_e2e_roundtrip.py
 ```
 

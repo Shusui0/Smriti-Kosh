@@ -22,6 +22,8 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 vite.config.ts.timestamp-*
+final-backend/
+final_frontend/
 
 # OS / Editor
 .DS_Store
