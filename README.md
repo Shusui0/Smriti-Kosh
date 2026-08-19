@@ -1,105 +1,162 @@
 # Smriti-Kosha (स्मृति-कोष)
-> **Living Cultural Knowledge Archive, Universal Multi-Parent Knowledge Graph & Spoken Folklore AI**
+> **Living Cultural Knowledge Archive, Universal Multi-Parent Knowledge Graph & Multilingual Spoken AI**
 
 ---
 
 ## 🌟 Executive Summary
 
-**Smriti-Kosha** is a cultural preservation platform designed to document, interlink, and narrate traditional knowledge systems, indigenous medicine, and oral folklore across the globe.
+**Smriti-Kosha** is an accessible, living cultural heritage platform built to document, interlink, auto-translate, and voice-narrate traditional knowledge systems, indigenous medicine treatises, and oral folklore from around the world.
 
-By uniting an Obsidian-style universal Directed Acyclic Graph (DAG) hierarchy with Web Speech AI, spatial 3D cartography, and a WCAG-compliant accessibility suite, Smriti-Kosha bridges oral knowledge from village elders to modern researchers and the next generation.
+By combining an Obsidian-style universal Directed Acyclic Graph (DAG) hierarchy with a dual-engine Python translation pipeline, real-world satellite cartography, multilingual Web Speech AI, and a WCAG AAA accessibility suite, Smriti-Kosha bridges ancient oral knowledge from village elders to modern researchers and future generations.
 
 ---
 
-## 🏛 System Architecture & Folder Connections
-
-The repository is modularly architected into three interconnected directories:
+## 🏛 System Architecture
 
 ```
-Final sk/
-├── data/               # Persistent archive data exports (JSON, CSV, SQLite, Metadata)
-│   └── data/           # 157+ rich heritage items, DAG edges, and dataset metadata
+C:\Projects\SK\
+├── data/                       # Persistent archive data exports (JSON, CSV, SQLite, Metadata)
+│   └── data/                   # 157+ rich heritage items, DAG edges, and dataset metadata
 │
-├── final-backend/      # High-performance Flask RESTful API & Graph Service (Python)
-│   ├── routes/         # Heritage, Graph DAG, Map, Contribute, Voice, Stats, Upload, Internal Sync
-│   ├── models.py       # Parameterized SQL repositories & full-text search
-│   ├── graph_db.py     # Multi-parent DAG resolver with breadcrumb resolution & phase gating
-│   ├── category_matcher.py # O(1) canonical synonym hashing & deduplication
-│   ├── sync_dataset.py # Automated synchronizer between SQLite & data/ exports
-│   └── smriti_kosh.db  # Primary WAL-mode SQLite database
+├── final-backend/              # High-performance Flask RESTful API & Translation Microservice
+│   ├── routes/
+│   │   ├── heritage.py         # Heritage items CRUD, search, delete & /translate endpoints
+│   │   ├── contribute.py       # Submission ingestion, moderation, status & delete
+│   │   ├── graph.py            # Multi-parent DAG tree, node details & category links
+│   │   ├── voice.py            # Voice intent processing & semantic search
+│   │   ├── taxonomy.py         # Dynamic categories, regions, and tag taxonomy
+│   │   ├── stats.py            # Platform metrics & verification counts
+│   │   ├── upload.py           # Audio recordings & manuscript image uploads
+│   │   └── internal_sync.py    # Auto-synchronization between DB and data files
+│   ├── translation_service.py  # Dual-engine translation service (deep-translator + translate)
+│   ├── models.py               # Parameterized SQLite repositories & full-text search
+│   ├── graph_db.py             # Multi-parent DAG resolver with breadcrumb resolution
+│   ├── database.py             # Thread-safe SQLite connection manager with WAL mode
+│   └── smriti_kosh.db          # Primary SQLite database
 │
-└── final_frontend/     # React 19 + TypeScript + Vite + Tailwind CSS + Three.js
+└── final_frontend/             # React 19 + TypeScript + Vite + Tailwind CSS + Three.js
     ├── src/
-    │   ├── context/    # AccessibilityContext (Theme, scaling, TTS, dyslexia font, motion)
-    │   ├── components/ # Hero, ArchiveExplorer, HeritageMap (3D Globe), KnowledgeDAG, Modals
-    │   ├── lib/api.ts  # Unified API client layer with proxy & offline fallback
-    │   └── App.tsx     # Unified layout with global modals & keyboard navigation
-    └── vite.config.ts  # Dev server proxy connecting frontend to Flask backend (:5000)
+    │   ├── context/
+    │   │   └── AccessibilityContext.tsx # 4 Themes, 4 Text Scales, Speech Rate, Multilingual TTS
+    │   ├── components/
+    │   │   ├── HeroSection.tsx          # Dual-action entry ("Join as Speaker" & "Join as Listener")
+    │   │   ├── ArchiveExplorer.tsx      # Multi-filter lore archive with live translation
+    │   │   ├── EarthGlobe.tsx           # Three.js 3D origin globe with regional pins
+    │   │   ├── HeritageGraph.tsx        # Obsidian-style multi-parent interactive knowledge graph
+    │   │   ├── KnowledgeAccordion.tsx   # Hierarchical continent/region/pillar knowledge drawer
+    │   │   ├── SimpleView.tsx           # Streamlined accessible UI with quick filters & tabs
+    │   │   ├── SimpleMap.tsx            # Authentic 2D satellite/atlas world map with GPS beacons
+    │   │   ├── SubmitScreen.tsx         # Multi-channel submission with Live Archive Preview
+    │   │   ├── AdminModerationModal.tsx # Host panel with review, publish, and permanent delete
+    │   │   ├── AccessibilityModal.tsx   # Theme, typography, font scale & language controls
+    │   │   └── VoiceAssistantModal.tsx  # Smriti Vani speech recognition & dialogue assistant
+    │   ├── utils/
+    │   │   ├── dynamicTranslation.ts    # On-the-fly auto-translation & cache management
+    │   │   └── indicTransliteration.ts  # Dravidian & Indic phonetic pronunciation bridges
+    │   ├── lib/api.ts                   # REST client layer with proxy & offline fallbacks
+    │   ├── data.ts                      # Canonical continent datasets & deletion ledger
+    │   └── index.css                    # Theme tokens & font scaling engine
+    └── vite.config.ts                   # Dev server reverse proxy to Flask backend (:5000)
 ```
 
 ---
 
-## ✨ Key Platform Features
+## ✨ Complete Feature Matrix
 
-### 1. 🔍 Living Oral & Traditional Knowledge Index
-- Real-time search across folklores, botanical ingredients, deities, and remedies.
-- Multi-faceted filtering by **Category** (*Traditional Medicine, Culture, Folklore, History, Cuisine*), **Region** (*South Asia, East Asia, West Africa, Native America, Oceania, Europe, Andes, MENA*), and **Living Preservation Status**.
-- Dual view toggle (Interactive Card Grid & Compact Archival List).
-- Phonetic pronunciation guides and bilingual script rendering (Devanagari, Old Kannada, Tamil, Malayalam, etc.).
+### 1. 🌐 Dual Interface Modes (Complex 3D & Simple Accessible)
+- **Complex Mode**: Features an interactive **Three.js 3D Digital Globe**, an **Obsidian-Style Universal Multi-Parent DAG Knowledge Graph**, and a hierarchical **Universal Knowledge Accordion**.
+- **Simple Mode**: A high-contrast, distraction-free accessible interface with an **Authentic 2D World Map**, quick category chips, search filters, and an inline submission form.
+- **Floating Mode Switcher**: Quick-toggle button anchored to the bottom-right corner to switch between Complex and Simple UI instantly.
 
-### 2. 🌐 3D OriginKit Digital Globe & Spatial Matrix
-- Interactive Three.js 3D earth visualization with geographic pins across indigenous cultures.
-- Regional breakdown cards with real-time lore streams.
+### 2. 🌍 Authentic Cartographic World Map with GPS Beacons
+- **Real Geographic Imagery**: Features high-resolution **NASA Satellite Earth** and **Cartographic Atlas** layer views.
+- **Mathematical GPS Projection**: Converts real-world latitude/longitude coordinates into precise pixel positions on a 2:1 equirectangular map projection.
+- **Animated Radar Beacons**: Interactive pulsing beacons situated over global cultural epicenters:
+  - *Western Ghats, India* (South Asia)
+  - *Nara & Kyoto, Japan* (East Asia)
+  - *Nile Delta & Luxor, Egypt* (Middle East & North Africa)
+  - *Ashanti Kingdom, Ghana* (West Africa)
+  - *Cederberg Mountains, South Africa* (Southern Africa)
+  - *Celtic Isles, Ireland/Scotland* (Europe & Nordic)
+  - *Ojibwe & Navajo Nations* (Native America)
+  - *Sacred Valley, Cusco, Peru* (Latin America & Andes)
+  - *Arnhem Land, Indigenous Australia* (Oceania)
+- **Instant Audio & Lore Preview**: Clicking any beacon triggers spoken narration in the active language and displays regional spotlight records.
 
-### 3. 🕸 Obsidian-Style Universal DAG (Knowledge Graph)
-- Demonstrates true **multi-parent universal category linking** (e.g. *Traditional Medicine* linked simultaneously under India, Karnataka, Kerala, Tamil Nadu without data duplication).
-- **Phase Gating** selector (Phase 1, Phase 2, Phase 3).
-- Instant breadcrumb pathway resolution (`ROOT -> Country -> State -> Category`).
+### 3. 🗣️ Dynamic Auto-Translation Engine
+- **Full-Spectrum Multilingual Coverage**: Supports 6 major world and Indic languages:
+  - English (`en`), Hindi (`hi`), Kannada (`kn`), Tamil (`ta`), Spanish (`es`), Japanese (`ja`).
+- **Complete Field Translation**: Auto-translates lore titles, summaries, detailed historical texts, botanical preparation protocols, cultural significance, and community custodians.
+- **Dual-Engine Architecture**: Powered by backend Python translation service with fallback to high-speed client-side endpoints and zero-latency persistent caching.
+- **Live Background Subscriptions**: Components automatically re-render when background translations resolve without requiring a page refresh.
 
-### 4. 🎙 Smriti Vani — Spoken Folklore & Lore Keeper (Voice AI)
-- Live speech recognition via Web Speech Recognition API.
-- Semantic NLP intent extraction via backend `/api/voice/process-query`.
-- Spoken audio synthesis answers via Web Speech Synthesis.
+### 4. 🎙️ Multilingual Spoken AI & Narration
+- **Translated Audio Narration**: Automatically translates spoken scripts into the listener's active target language before generating speech.
+- **Native Voice Engine Matching**: Automatically pairs with native voices (`hi-IN`, `kn-IN`, `ta-IN`, `es-ES`, `ja-JP`, `en-IN`) with fallback to Dravidian phonetic transliteration.
+- **Smriti Vani Voice Assistant**: Real-time microphone listening, intent extraction, and conversational voice responses.
+- **Speech Rate Controls**: User-customizable narration speed (`0.75x` slow, `1.0x` normal, `1.25x` brisk).
 
-### 5. 🛡 Universal Accessibility Suite (`Alt + A`)
-- **4 Visual Contrast Themes**: Obsidian Dark, Warm Terracotta, High-Contrast AAA Black & Gold, Parchment Paper.
-- **Dynamic Text Scaling**: 100% Standard, 115% Large, 130% Extra Large.
-- **Dyslexia-Friendly Typography**: Letter-spacing and weight optimizations.
-- **Reduced Motion**: Automatically pauses background video parallax and heavy 3D globe rotations.
-- **Screen Reader Voice Narration**: Click-to-narrate for every folklore tale.
-- **Full Keyboard Navigation**: `Alt + A` (Accessibility), `Alt + V` (Voice Keeper), `Alt + C` (Contribute), `Esc` (Close).
+### 5. 🕸️ Obsidian-Style Universal Multi-Parent DAG Knowledge Graph
+- **Universal Multi-Parent Linking**: Allows broad categories (e.g. *Traditional Medicine*) to be linked under multiple distinct geographical regions without data duplication.
+- **Phase Gating**: Supports 3 distinct visual expansion phases to explore deep multi-layered lineage.
+- **Breadcrumb Navigation**: Real-time calculation of ancestor pathways (`ROOT -> Region -> Sub-Region -> Category`).
 
-### 6. ✍️ Community Wisdom Ingestion & Curatorial Moderation
-- Ingestion pipelines for **Text Lore**, **Voice Recording/Dictation**, and **Manuscript/Field Scans**.
-- Curatorial Admin Panel for reviewing, approving, and publishing submissions directly into the live archive.
+### 6. 🛡️ Comprehensive WCAG AAA Accessibility Suite (`Alt + A`)
+- **4 Visual Contrast Themes**:
+  - `Dark Obsidian`: Deep slate background with gold and amber accents.
+  - `Warm Terracotta / Sepia`: Earthy clay and bronze palette.
+  - `High Contrast`: Pure black and high-visibility gold for low-vision users.
+  - `Soft Parchment`: Light vintage botanical manuscript palette.
+- **4 Dynamic Font Scaling Levels**: `Normal (100%)`, `Large (115%)`, `Extra Large (130%)`, `Huge (150%)`.
+- **Dyslexia-Friendly Typography**: Enhanced letter-spacing and weight optimizations.
+- **Reduced Motion Support**: Automatically pauses background parallax and 3D globe rotations.
+- **Full Keyboard Navigation**:
+  - `Alt + A`: Open Accessibility Controls
+  - `Alt + V`: Open Voice Assistant
+  - `Alt + S`: Navigate to Submit / Speaker View
+  - `Alt + G`: Navigate to Heritage Map / Globe
+  - `Esc`: Close any active modal
+
+### 7. ✍️ Community Submission with Live Archive Preview
+- **Multi-Modal Contribution**: Ingests lore via text, voice microphone dictation, or manuscript scans.
+- **Live Archive Preview**: Real-time interactive card showing exactly how the submission will look, auto-translated into other languages with test audio narration.
+- **Curatorial Host Moderation Panel**:
+  - SHA-256 salted password authentication.
+  - Approve and publish submissions directly into the living knowledge graph.
+  - Permanent record deletion synchronized across SQLite DB, local storage, and UI state.
 
 ---
 
 ## 🚀 Quick Start Guide
 
-### 1. Start Backend Service
+### Prerequisites
+- Python 3.10+
+- Node.js 18+ and npm
+
+### 1. Start the Flask Backend
 ```bash
 cd final-backend
 pip install -r requirements.txt
 python app.py
 ```
-> Backend starts on `http://127.0.0.1:5000` with pre-seeded 157+ records and graph DAG.
+> REST API and Translation Microservice starts on `http://127.0.0.1:5000`.
 
-### 2. Start Frontend Application
+### 2. Start the React Frontend
 ```bash
 cd final_frontend
 npm install
 npm run dev
 ```
-> Open `http://localhost:5173` in your browser.
+> Application launches at `http://localhost:5173`.
 
-### 3. Synchronize Database & Data Export
+### 3. Production Build
 ```bash
-cd final-backend
-python sync_dataset.py
+cd final_frontend
+npm run build
 ```
+> Generates production bundles in `final_frontend/dist/`.
 
-### 4. Run Backend Test Suite
+### 4. Run Test Suite
 ```bash
 cd final-backend
 python -m unittest test_app.py test_graph.py test_e2e_roundtrip.py
@@ -107,7 +164,13 @@ python -m unittest test_app.py test_graph.py test_e2e_roundtrip.py
 
 ---
 
-## 🏆 Presentation Highlights for Judges
-1. **Zero Cold Start**: Frontend features full offline fallbacks so the application never shows broken states.
-2. **True Multi-Parent DAG**: Solves traditional folder hierarchy limits by allowing categories to be linked across any number of geographical regions.
-3. **Inclusive by Design**: High-contrast, dyslexia-friendly fonts, and voice narration make the platform accessible to elderly storytellers, children, and differently-abled users alike.
+## 🔒 Security & Data Integrity
+- Parameterized SQL queries preventing SQL injection.
+- Salted SHA-256 cryptographic hashing for host authentication.
+- Persistent deletion ledger preventing orphaned records or stale cache rendering.
+- Robust fallback chains ensuring zero broken states during offline or low-bandwidth usage.
+
+---
+
+## 📄 License
+MIT License. Built for cultural heritage preservation and accessibility for all generations.
