@@ -3,7 +3,7 @@
 
 ---
 
-## 🌟 Executive Summary
+## Executive Summary
 
 **Smriti-Kosha** is an accessible, living cultural heritage platform built to document, interlink, auto-translate, and voice-narrate traditional knowledge systems, indigenous medicine treatises, and oral folklore from around the world.
 
@@ -11,7 +11,7 @@ By combining an Obsidian-style universal Directed Acyclic Graph (DAG) hierarchy 
 
 ---
 
-## 🏛 System Architecture
+## System Architecture
 
 ```
 C:\Projects\SK\
@@ -61,14 +61,14 @@ C:\Projects\SK\
 
 ---
 
-## ✨ Complete Feature Matrix
+## Complete Feature Matrix
 
-### 1. 🌐 Dual Interface Modes (Complex 3D & Simple Accessible)
+### 1. Dual Interface Modes (Complex 3D & Simple Accessible)
 - **Complex Mode**: Features an interactive **Three.js 3D Digital Globe**, an **Obsidian-Style Universal Multi-Parent DAG Knowledge Graph**, and a hierarchical **Universal Knowledge Accordion**.
 - **Simple Mode**: A high-contrast, distraction-free accessible interface with an **Authentic 2D World Map**, quick category chips, search filters, and an inline submission form.
 - **Floating Mode Switcher**: Quick-toggle button anchored to the bottom-right corner to switch between Complex and Simple UI instantly.
 
-### 2. 🌍 Authentic Cartographic World Map with GPS Beacons
+### 2. Authentic Cartographic World Map with GPS Beacons
 - **Real Geographic Imagery**: Features high-resolution **NASA Satellite Earth** and **Cartographic Atlas** layer views.
 - **Mathematical GPS Projection**: Converts real-world latitude/longitude coordinates into precise pixel positions on a 2:1 equirectangular map projection.
 - **Animated Radar Beacons**: Interactive pulsing beacons situated over global cultural epicenters:
@@ -83,25 +83,25 @@ C:\Projects\SK\
   - *Arnhem Land, Indigenous Australia* (Oceania)
 - **Instant Audio & Lore Preview**: Clicking any beacon triggers spoken narration in the active language and displays regional spotlight records.
 
-### 3. 🗣️ Dynamic Auto-Translation Engine
+### 3. Dynamic Auto-Translation Engine
 - **Full-Spectrum Multilingual Coverage**: Supports 6 major world and Indic languages:
   - English (`en`), Hindi (`hi`), Kannada (`kn`), Tamil (`ta`), Spanish (`es`), Japanese (`ja`).
 - **Complete Field Translation**: Auto-translates lore titles, summaries, detailed historical texts, botanical preparation protocols, cultural significance, and community custodians.
 - **Dual-Engine Architecture**: Powered by backend Python translation service with fallback to high-speed client-side endpoints and zero-latency persistent caching.
 - **Live Background Subscriptions**: Components automatically re-render when background translations resolve without requiring a page refresh.
 
-### 4. 🎙️ Multilingual Spoken AI & Narration
+### 4. Multilingual Spoken AI & Narration
 - **Translated Audio Narration**: Automatically translates spoken scripts into the listener's active target language before generating speech.
 - **Native Voice Engine Matching**: Automatically pairs with native voices (`hi-IN`, `kn-IN`, `ta-IN`, `es-ES`, `ja-JP`, `en-IN`) with fallback to Dravidian phonetic transliteration.
 - **Smriti Vani Voice Assistant**: Real-time microphone listening, intent extraction, and conversational voice responses.
 - **Speech Rate Controls**: User-customizable narration speed (`0.75x` slow, `1.0x` normal, `1.25x` brisk).
 
-### 5. 🕸️ Obsidian-Style Universal Multi-Parent DAG Knowledge Graph
+### 5. Obsidian-Style Universal Multi-Parent DAG Knowledge Graph
 - **Universal Multi-Parent Linking**: Allows broad categories (e.g. *Traditional Medicine*) to be linked under multiple distinct geographical regions without data duplication.
 - **Phase Gating**: Supports 3 distinct visual expansion phases to explore deep multi-layered lineage.
 - **Breadcrumb Navigation**: Real-time calculation of ancestor pathways (`ROOT -> Region -> Sub-Region -> Category`).
 
-### 6. 🛡️ Comprehensive WCAG AAA Accessibility Suite (`Alt + A`)
+### 6. Comprehensive WCAG AAA Accessibility Suite (`Alt + A`)
 - **4 Visual Contrast Themes**:
   - `Dark Obsidian`: Deep slate background with gold and amber accents.
   - `Warm Terracotta / Sepia`: Earthy clay and bronze palette.
@@ -117,7 +117,7 @@ C:\Projects\SK\
   - `Alt + G`: Navigate to Heritage Map / Globe
   - `Esc`: Close any active modal
 
-### 7. ✍️ Community Submission with Live Archive Preview
+### 7. Community Submission with Live Archive Preview
 - **Multi-Modal Contribution**: Ingests lore via text, voice microphone dictation, or manuscript scans.
 - **Live Archive Preview**: Real-time interactive card showing exactly how the submission will look, auto-translated into other languages with test audio narration.
 - **Curatorial Host Moderation Panel**:
@@ -127,7 +127,7 @@ C:\Projects\SK\
 
 ---
 
-## 🚀 Quick Start Guide
+## Quick Start Guide
 
 ### Prerequisites
 - Python 3.10+
@@ -164,7 +164,7 @@ python -m unittest test_app.py test_graph.py test_e2e_roundtrip.py
 
 ---
 
-## 🔒 Security & Data Integrity
+## Security & Data Integrity
 - Parameterized SQL queries preventing SQL injection.
 - Salted SHA-256 cryptographic hashing for host authentication.
 - Persistent deletion ledger preventing orphaned records or stale cache rendering.
@@ -172,5 +172,5 @@ python -m unittest test_app.py test_graph.py test_e2e_roundtrip.py
 
 ---
 
-## 📄 License
+## License
 MIT License. Built for cultural heritage preservation and accessibility for all generations.
